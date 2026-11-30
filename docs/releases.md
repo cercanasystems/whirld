@@ -1,14 +1,14 @@
 # Releases
 
-**0.4.0 is a release candidate, pending manual review and publication.** Its
-versioned source is available at immutable revision
-`b817fe333be33a6ce96d417915a39a323e2aae37`; no `v0.4.0` tag or published release
-assets exist yet. The [quickstart](quickstart.md) installs that candidate without
-Git, a checkout or development dependencies. PyPI publication is separate.
+[Whirld 0.4.0](https://github.com/cercanasystems/whirld/releases/tag/v0.4.0)
+was published on **2026-11-30 at 10:58:23 UTC**, after manual merge of PR #34 and
+explicit publication approval. Its annotated `v0.4.0` tag resolves to approved
+commit `99a500df11e94e919dbe2c35bf61bb9c92c1bcb1`. PyPI publication is separate
+and is not included in this GitHub release.
 
-The candidate groups local raster streaming (PR #30), labeled evaluation (#31),
+Version 0.4.0 groups local raster streaming (PR #30), labeled evaluation (#31),
 installed doctor/demo (#32), and provider contract consistency (#33). See the
-[pending changelog](../CHANGELOG.md) for compatibility notes. In particular,
+[changelog](../CHANGELOG.md) for compatibility notes. In particular,
 unsupported operations use `UnsupportedOperationError` (CLI 7 / HTTP 422), and
 malformed metadata or normalized float32 NCHW/backend output contracts fail
 earlier; valid inference math and output formats remain unchanged.
@@ -16,12 +16,43 @@ earlier; valid inference math and output formats remain unchanged.
 The package version comes from `src/whirld/_version.py`; setuptools resolves it
 without importing the inference stack.
 
+## Published asset verification
+
+The published annotated tag object is
+`c46fe17a880ce5da045af7c7c8bd422296cf496f`; it peels to the approved commit
+above. Public wheel, source distribution and `SHA256SUMS` downloads match the
+sealed final artifacts byte for byte. The distribution SHA-256 values are:
+
+| Asset | SHA-256 |
+|---|---|
+| `whirld-0.4.0-py3-none-any.whl` | `a16f46fab9c0d772473693d351664ce0a79bf9e5d741bac84258244a583f41a2` |
+| `whirld-0.4.0.tar.gz` | `917ec05136cc04fb22a68fb08d47a35325ef11d23a594f91c0e4e1430a7cefb8` |
+
+Both exact public-wheel uv and pip quickstart commands passed in separate fresh
+Python 3.13.7 `.venv` environments outside the checkout. Runtime/distribution
+versions are 0.4.0, imports resolve to each environment's `site-packages`, all 50
+starter-profile pins match, and no development/server/Prithvi packages are
+installed. Dependency checks and doctor pass. Installed origins identify the
+public wheel URL; pip verifies its archive hash, while uv's installed package
+bytes were independently compared with the sealed wheel.
+
+Both real RN50 demos produce four features with scores, geometry, ranking and
+preview PNG bytes/pixels identical to the retained baseline. Sample/checkpoint
+identities match their pins. Dependencies came from existing caches and the
+verified checkpoint was copied into each isolated model home; no weights were
+downloaded. This verifies installed execution and output parity, not cold setup
+time, prediction accuracy or GPU performance.
+
+Historical preparation and model checks below remain labeled separately; their
+archive installers and timings describe the candidate rather than the published
+wheel installation.
+
 ## Candidate verification
 
 Candidate checks use Python 3.13.7 and immutable source revision
-`b817fe333be33a6ce96d417915a39a323e2aae37` for the remote installer. The local
-release tree adds the release documentation and verification record; its only
-runtime-source change from main is the version.
+`b817fe333be33a6ce96d417915a39a323e2aae37` for the original remote archive
+installer. The release-preparation tree added documentation and this record;
+its only runtime-source change from the preceding main was the version.
 
 The full suite passes **1,472 tests / 12 skipped, 93.53% coverage**. Black (217
 files), Ruff, mypy (91 files including scripts), all seven registry documents and
@@ -47,7 +78,7 @@ GETs across six HTTP API calls; these fixtures read the full extent, so this is
 routing/output coverage, not a bandwidth or memory benchmark. Actual trained-model
 inference is verified separately below.
 
-The exact uv remote archive/profile quickstart also passes in a fresh external
+The candidate uv remote archive/profile quickstart also passed in a fresh external
 `.venv`, reusing dependency and verified model caches. Installed metadata, runtime
 version, `site-packages` location and PEP 610 archive identity are correct; no
 development/server/Prithvi packages are present. Doctor reports zero weight
@@ -56,7 +87,7 @@ apart from application version; preview PNG bytes are identical. uv reports 51
 packages resolved in 2.14 s, three prepared in 0.27 s and 51 installed in 0.40 s;
 these are internal phases, not total wall time or cold-install estimates.
 
-The exact pip archive/profile commands in the quickstart passed in a fresh
+The candidate pip archive/profile commands passed in a fresh
 external `.venv` on macOS ARM64. Installed runtime and distribution versions are
 both 0.4.0; imports resolve to that environment's `site-packages`, PEP 610 records
 the pinned archive, and `pip check` passes. No development tools, server packages
@@ -107,7 +138,7 @@ Existing dated onboarding measurements remain in the
 [quickstart](quickstart.md#recorded-onboarding-verification--2026-11-24). They are
 historical observations; none of these timings is a performance promise.
 
-## Install the latest published release (0.3.0)
+## Previous release: 0.3.0
 
 [Whirld 0.3.0](https://github.com/cercanasystems/whirld/releases/tag/v0.3.0)
 was published from merged commit `58b9727`. Its wheel, source distribution and
@@ -126,13 +157,14 @@ python3.13 -m venv .venv
 ```
 
 Model weights download separately. PyPI publication is separate from this GitHub
-release; the candidate quickstart does not depend on a PyPI Whirld package.
+release; the GitHub wheel quickstart does not depend on a PyPI Whirld package.
 
-## Build and verify the 0.4.0 candidate
+## Reproduce the 0.4.0 build
 
-Use Python 3.13.7 in a `.venv`. From the reviewed source checkout, build the
-source distribution, then build the wheel from that archive using an isolated
-PEP 517 build. With `uv` available:
+Use Python 3.13.7 in a `.venv`. From the exact approved source commit
+`99a500df11e94e919dbe2c35bf61bb9c92c1bcb1`, build the source distribution, then
+build the wheel from that archive using an isolated PEP 517 build. With `uv`
+available:
 
 ```bash
 uv build --sdist --out-dir dist
@@ -140,8 +172,9 @@ uv build dist/whirld-0.4.0.tar.gz --wheel --out-dir dist
 shasum -a 256 dist/whirld-0.4.0.tar.gz dist/whirld-0.4.0-py3-none-any.whl
 ```
 
-Candidate artifacts remain local verification files until publication is approved.
-To install a locally built base wheel in a fresh external directory:
+Rebuilds are local verification files; never replace approved published assets
+with a later rebuild. To install a locally built base wheel in a fresh external
+directory:
 
 ```bash
 python3.13 -m venv .venv
@@ -159,26 +192,26 @@ The source archive is also installable:
 ```
 
 For a starter wheel check, install the same pinned CPU profile used by the
-quickstart, selecting the locally built wheel instead of the source archive:
+quickstart, selecting a locally built wheel instead of the download URL:
 
 ```bash
 uv venv --python 3.13.7 .venv
 uv pip install --python .venv/bin/python --torch-backend cpu \
-  -r https://raw.githubusercontent.com/cercanasystems/whirld/b817fe333be33a6ce96d417915a39a323e2aae37/requirements-quickstart.txt \
+  -r https://raw.githubusercontent.com/cercanasystems/whirld/99a500df11e94e919dbe2c35bf61bb9c92c1bcb1/requirements-quickstart.txt \
   '/absolute/path/to/dist/whirld-0.4.0-py3-none-any.whl[remoteclip]'
 .venv/bin/whirld doctor
-.venv/bin/whirld demo --output candidate-results
+.venv/bin/whirld demo --output wheel-check-results
 ```
 
 Other model/server extras can be installed from a wheel path (`hf`, `prithvi`,
 `serve`). Their packages and model weights are separate from the base/reference
 installation; see README and the examples for prerequisites and attribution.
 
-## Future 0.4.0 release-asset installation
+## Install 0.4.0 from release assets
 
-**These instructions apply only after approved publication.** There is no live
-0.4.0 asset download to use yet. After publication, download the wheel, source
-archive and `SHA256SUMS` from the announced `v0.4.0` release into one directory:
+Download the wheel, source archive and `SHA256SUMS` from the
+[0.4.0 GitHub release](https://github.com/cercanasystems/whirld/releases/tag/v0.4.0)
+into one directory. Verify checksums before installing:
 
 ```bash
 shasum -a 256 -c SHA256SUMS  # Linux: sha256sum -c SHA256SUMS
@@ -188,11 +221,16 @@ python3.13 -m venv .venv
 .venv/bin/python -c "import whirld; print(whirld.__version__)"
 ```
 
-The base wheel alone does not install the RemoteCLIP runtime. For doctor/demo,
-use that wheel with the pinned starter profile as shown in the candidate wheel
-check above, substituting the verified downloaded wheel path.
+The source distribution `whirld-0.4.0.tar.gz` is also installable. The base wheel
+includes the offline reference encoder, but does not install RemoteCLIP's
+runtime. For doctor/demo, follow the [quickstart](quickstart.md) with the pinned
+CPU profile, or substitute the verified downloaded wheel path into the local
+starter wheel check above. Model weights download separately.
 
-## Preparation and approval
+## Procedure for future releases
+
+Each subsequent release requires manual PR merge and separate publication
+approval; approval for 0.4.0 does not authorize another version.
 
 1. Start from reviewed main on a release preparation branch. Confirm CI on the
    merged implementation, then update the version, changelog, README, TODO and
@@ -215,9 +253,9 @@ check above, substituting the verified downloaded wheel path.
    the user's manual merge.** Never merge the PR automatically.
 6. After manual merge, **wait for separate explicit publication approval**.
    Verify the merged tree matches candidate build inputs, create final artifacts
-   and `SHA256SUMS`, then create/push the annotated `v0.4.0` tag and publish the
+   and `SHA256SUMS`, then create/push the new annotated `vX.Y.Z` tag and publish the
    GitHub release with wheel, source archive and checksums. This preparation
-   does not authorize any of those publication actions.
+   does not itself authorize any of those publication actions.
 7. Download published assets, check checksums and tag identity, and record the
    release URL/hashes. Do not replace published versioned assets; use a patch
    release for corrections. Update pending status and advertised installation
@@ -229,7 +267,7 @@ approved final artifacts; a candidate checksum is not proof of publication.
 ## PyPI remains a separate publication step
 
 No PyPI upload, account changes or Trusted Publishing configuration is included
-in this release preparation. The public `whirld` JSON endpoint returned HTTP 404
+in this GitHub release. The public `whirld` JSON endpoint returned HTTP 404
 during a read-only preflight on 2026-11-24; this dated observation does not reserve
 the name or establish current publishing rights.
 

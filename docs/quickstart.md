@@ -1,10 +1,9 @@
 # Your first real Whirld result
 
-This guide installs the **0.4.0 release candidate**, pending manual review and
-publication. The published 0.3.0 artifacts do not contain `doctor` or `demo`.
-The immutable candidate archive below works without Git, a checkout or developer
-dependencies. No 0.4.0 release assets are published yet; see
-[release status](releases.md).
+This guide installs the published **0.4.0 GitHub release wheel** and pinned CPU
+starter profile without Git, a checkout or developer dependencies. The release
+assets and checksums are verified in the [release guide](releases.md). PyPI
+publication is separate; the installer names the GitHub wheel explicitly.
 
 ## Install and run
 
@@ -16,8 +15,8 @@ the `.venv` interpreter explicitly.
 ```bash
 uv venv --python 3.13.7 .venv
 uv pip install --python .venv/bin/python --torch-backend cpu \
-  -r https://raw.githubusercontent.com/cercanasystems/whirld/b817fe333be33a6ce96d417915a39a323e2aae37/requirements-quickstart.txt \
-  'whirld[remoteclip] @ https://github.com/cercanasystems/whirld/archive/b817fe333be33a6ce96d417915a39a323e2aae37.zip'
+  -r https://raw.githubusercontent.com/cercanasystems/whirld/99a500df11e94e919dbe2c35bf61bb9c92c1bcb1/requirements-quickstart.txt \
+  'whirld[remoteclip] @ https://github.com/cercanasystems/whirld/releases/download/v0.4.0/whirld-0.4.0-py3-none-any.whl'
 .venv/bin/whirld doctor
 .venv/bin/whirld demo --output quickstart-results
 ```
@@ -37,14 +36,14 @@ can install their named extras later.
 
 Use Python **3.13.7** for the verified path. A normal Python-created virtual
 environment includes pip. The following uses the same package/profile and the
-official CPU wheel index; Whirld itself still comes from the pinned archive.
+official CPU wheel index; Whirld itself comes from the versioned GitHub release wheel.
 
 ```bash
 python3.13 -m venv .venv
 .venv/bin/python -m pip install \
   --extra-index-url https://download.pytorch.org/whl/cpu \
-  -r https://raw.githubusercontent.com/cercanasystems/whirld/b817fe333be33a6ce96d417915a39a323e2aae37/requirements-quickstart.txt \
-  'whirld[remoteclip] @ https://github.com/cercanasystems/whirld/archive/b817fe333be33a6ce96d417915a39a323e2aae37.zip'
+  -r https://raw.githubusercontent.com/cercanasystems/whirld/99a500df11e94e919dbe2c35bf61bb9c92c1bcb1/requirements-quickstart.txt \
+  'whirld[remoteclip] @ https://github.com/cercanasystems/whirld/releases/download/v0.4.0/whirld-0.4.0-py3-none-any.whl'
 .venv/bin/whirld doctor
 .venv/bin/whirld demo --output quickstart-results
 ```
@@ -86,7 +85,7 @@ installed models remain. Use a different `--output` directory to repeat.
 
 | Observation | Next step |
 |---|---|
-| `doctor` or `demo` is unknown | Install the 0.4.0 candidate; 0.3.0 predates these commands. Check `.venv/bin/whirld --help`. |
+| `doctor` or `demo` is unknown | Install 0.4.0; 0.3.0 predates these commands. Check `.venv/bin/whirld --help`. |
 | Runtime is missing or an import is broken | Run `doctor`; its command targets the active interpreter, package source and pinned constraints. Broken imports use an explicit reinstall. |
 | `libexpat.so.1` is missing in a minimal Linux image | Install the distribution's Expat runtime (`libexpat1` on Debian/Ubuntu), then rerun doctor. Reinstalling the Python package alone cannot supply it. |
 | Model weights are absent | Run the demo; it displays the size and downloads the curated weights. |
@@ -129,10 +128,10 @@ governs the imagery; the application/model Apache licenses are separate.
 Remote source or GDAL changes may produce different bytes; distributed sample
 identity is always checked against its committed manifest.
 
-## 0.4.0 candidate verification
+## 0.4.0 release and candidate verification
 
-Current candidate installation and real-model checks are recorded in the
-[release guide](releases.md#candidate-verification). The historical measurements
+Published-asset checks and historical candidate/model checks are recorded in the
+[release guide](releases.md). The historical measurements
 below describe the earlier onboarding implementation, not new 0.4.0 timings.
 
 ## Recorded onboarding verification — 2026-11-24

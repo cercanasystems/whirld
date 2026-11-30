@@ -6,6 +6,43 @@ remains.
 
 ---
 
+## 2026-11-30 — Release 0.4.0 published
+
+The user manually merged PR #34, then explicitly approved publication.
+[Whirld 0.4.0](https://github.com/cercanasystems/whirld/releases/tag/v0.4.0)
+is a stable GitHub release, published at `2026-11-30T10:58:23Z`. Its annotated tag
+object `c46fe17a880ce5da045af7c7c8bd422296cf496f` peels to reviewed merge
+`99a500df11e94e919dbe2c35bf61bb9c92c1bcb1`; merged-main CI passed. Built source
+then wheel in a clean detached worktree. Published wheel SHA-256 is
+`a16f46fab9c0d772473693d351664ce0a79bf9e5d741bac84258244a583f41a2`;
+source SHA-256 is
+`917ec05136cc04fb22a68fb08d47a35325ef11d23a594f91c0e4e1430a7cefb8`.
+Downloaded all three public assets, including SHA256SUMS: every byte equals its
+sealed original and checksum verification passes. Metadata, package bytes,
+licenses, notices and resources match the approved source; local drafts, model
+weights, environments and unrelated files are excluded.
+
+Fresh final-wheel and source base installs pass dependency checks and the
+archive-provided clean-room workflows. Fresh Python 3.13.7 uv and pip environments
+install the live wheel using the documented commands and immutable starter
+profile at the approved merge. Runtime/distribution version is 0.4.0; imports
+resolve to site-packages; all 50 selected dependency pins match. Developer,
+server and Prithvi packages remain absent. Pip records the public URL and wheel
+hash; uv records the public URL, and every installed package resource is compared
+with the sealed wheel. Both dependency checks and doctor pass. Actual CPU RN50
+returns the exact retained four-score vectors, geometry, ranking and PNG bytes/
+pixels. The sample and cached checkpoint hashes are freshly verified; no model
+weights are downloaded. Demo runtime is 2.40 s for uv and 10.41 s for pip in these
+runs, with dependency/model caches; these are not cold-install benchmarks or
+accuracy measurements. The previously validated candidate code and reviewed
+merge are identical, so the full **1472 passed / 12 skipped, 93.53% coverage**
+result remains applicable without rerunning the suite for publication docs.
+
+Updated current install/status documentation on `docs/0.4.0-publication`, keeping
+candidate measurements historical. Independent release/tag/assets review passes;
+all 19 protected root workspace files retain their original hashes. The blog
+branch remains local without an upstream. No PyPI upload or automatic PR merge.
+
 ## 2026-11-25 — Release 0.4.0 preparation
 
 Branch: `release/0.4.0`, from main `30eb838` after the user's manual PR #33
