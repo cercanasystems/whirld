@@ -1,10 +1,10 @@
-# Local GeoTIFF streaming (0.4.0 candidate)
+# Local GeoTIFF streaming (0.4.0)
 
-The 0.4.0 release candidate adds local files to `embed_to_disk()`,
+Whirld 0.4.0 adds local files to `embed_to_disk()`,
 `classify_to_disk()` and `segment_to_disk()`, and their CLI `--stream` modes.
 This feature is **not included in the published 0.3.0 artifacts**. The 0.4.0
-candidate is pending review and publication; install its immutable archive using
-the [quickstart](quickstart.md), or use the reviewed source checkout in a `.venv`.
+installation is described in the [quickstart](quickstart.md); source development
+uses a `.venv`.
 See [release status](releases.md).
 
 ## Runnable setup and usage

@@ -1,3 +1,41 @@
+## Release 0.4.0 publication — 2026-11-30
+
+The user explicitly approved publication after manually merging PR #34. Published
+GitHub release v0.4.0 from exact reviewed merge `99a500d`, whose main CI passed.
+Built in a clean detached worktree. Publication records are on separate branch
+`docs/0.4.0-publication`; the user merges its PR manually. Local-only blog work
+and unrelated files remain untouched. PyPI publication was not included.
+
+- [x] ~~Verify the approved merge, CI, tested candidate inputs and absence of an
+      existing v0.4.0 tag/release before publication.~~
+- [x] ~~Build source then wheel; verify metadata, licenses, package resources and
+      bytes; create SHA256SUMS and pass fresh installed smoke checks.~~
+- [x] ~~Push the annotated v0.4.0 tag at the approved merge and publish the GitHub
+      release with wheel, source distribution and SHA256SUMS.~~
+- [x] ~~Download public assets and independently verify checksums, version, tag
+      identity and installed behavior; record URL, commit and hashes.~~
+- [x] ~~Update release/install status, TODO and progress on the separate docs branch,
+      verify published install commands and open a manual-review docs PR.~~
+
+### Review
+
+[Whirld 0.4.0](https://github.com/cercanasystems/whirld/releases/tag/v0.4.0)
+was published at GitHub timestamp `2026-11-30T10:58:23Z`. Annotated tag object
+`c46fe17a880ce5da045af7c7c8bd422296cf496f` peels to approved merge
+`99a500df11e94e919dbe2c35bf61bb9c92c1bcb1`. All three downloaded assets match
+the sealed originals byte for byte; downloaded SHA256SUMS passes. Final wheel
+and source base installs pass dependency and archive-provided clean-room checks.
+Fresh Python 3.13.7 public-wheel uv and pip installs reproduce all 50 selected
+starter pins; doctor and dependency checks pass. Actual CPU RN50 reproduces all
+four score vectors, geometry, ranking and preview PNG bytes/pixels. Model weights
+are cached and freshly verified, with no model download. Full candidate suite
+remains **1472 passed / 12 skipped, 93.53% coverage**; approved merge code matches
+that candidate. Publication adds no application code. Independent live-release,
+artifact and local-work-preservation review passes. See the release guide and
+progress log for final hashes and evidence boundaries. Documentation is committed
+and pushed on its matching upstream in
+[PR #35](https://github.com/cercanasystems/whirld/pull/35), awaiting manual merge.
+
 ## Release 0.4.0 preparation
 
 Branch: `release/0.4.0`, from main `30eb838` after manually merged PR #33.

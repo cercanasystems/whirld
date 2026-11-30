@@ -1,16 +1,15 @@
 # Small labeled segmentation baseline
 
-The 0.4.0 release candidate includes a fixed four-case **burn-scar quality evaluation**
+Whirld 0.4.0 includes a fixed four-case **burn-scar quality evaluation**
 using `prithvi-burn-scar` and openly licensed HLS Burn Scars imagery/labels. This
-is pending review and publication, and is absent from the published 0.3.0
-artifacts. It complements execution/parity checks with ground-truth metrics for
-one existing task. See [release status](releases.md).
+is absent from the 0.3.0 artifacts. It complements execution/parity checks with
+ground-truth metrics for one existing task. See [release status](releases.md).
 
-The 0.4.0 candidate reran all four cases offline with verified cached data and
-weights. Prediction hashes, independently recomputed counts and split metrics
+During 0.4.0 candidate verification, the runner evaluated all four cases offline
+with verified cached data and weights. Prediction hashes, independently recomputed counts and split metrics
 exactly match the pinned baseline below; model/config/data identities are
 unchanged. This reproducibility check does not broaden the sample's quality
-claims. Current candidate evidence is summarized in the
+claims. Historical candidate evidence is summarized in the
 [release guide](releases.md#candidate-verification).
 
 ## Run

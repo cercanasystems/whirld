@@ -6,12 +6,11 @@ Whirld handles band selection, resampling, normalization and image chips for
 embedding, text-prompt classification and segmentation. Start with a real model
 and a small included Sentinel-2 image; open the result in your browser or GIS.
 
-## Quickstart — 0.4.0 release candidate
+## Quickstart — 0.4.0
 
-**0.4.0 is a release candidate, pending manual review and publication.** The
-published 0.3.0 wheel does not include `doctor` or `demo`. Install the immutable
-0.4.0 candidate below without Git, a repository checkout or development tools.
-PyPI publication is separate.
+[Whirld 0.4.0](https://github.com/cercanasystems/whirld/releases/tag/v0.4.0)
+is published. Install its wheel and pinned CPU starter profile below without
+Git, a repository checkout or development tools. PyPI publication is separate.
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) once, then run
 these commands in a new directory on macOS or Linux. uv provisions Python 3.13.7
@@ -20,8 +19,8 @@ if needed. The starter profile installs the RemoteCLIP runtime with CPU PyTorch.
 ```bash
 uv venv --python 3.13.7 .venv
 uv pip install --python .venv/bin/python --torch-backend cpu \
-  -r https://raw.githubusercontent.com/cercanasystems/whirld/b817fe333be33a6ce96d417915a39a323e2aae37/requirements-quickstart.txt \
-  'whirld[remoteclip] @ https://github.com/cercanasystems/whirld/archive/b817fe333be33a6ce96d417915a39a323e2aae37.zip'
+  -r https://raw.githubusercontent.com/cercanasystems/whirld/99a500df11e94e919dbe2c35bf61bb9c92c1bcb1/requirements-quickstart.txt \
+  'whirld[remoteclip] @ https://github.com/cercanasystems/whirld/releases/download/v0.4.0/whirld-0.4.0-py3-none-any.whl'
 .venv/bin/whirld doctor
 .venv/bin/whirld demo --output quickstart-results
 ```
@@ -52,24 +51,19 @@ and burn-scar mapping after the first result.
 
 ---
 
-## Status: 0.4.0 candidate; 0.3.0 published
+## Status: 0.4.0 published
 
-The 0.4.0 candidate groups local GeoTIFF streaming for all three workflows, a
-labeled burn-scar evaluation baseline, first-run diagnostics/demo and consistent
-provider contracts. Review the [pending notes](CHANGELOG.md) and
-[release guide](docs/releases.md). No 0.4.0 tag or release assets are published yet.
+Whirld 0.4.0 groups [local GeoTIFF streaming](docs/local-streaming.md) for all
+three workflows, a [labeled burn-scar evaluation](docs/evaluation.md), installed
+diagnostics/demo and consistent provider contracts. See the
+[release notes](CHANGELOG.md) and [release guide](docs/releases.md). Published
+wheel/source assets and checksums were independently downloaded and verified against approved merge `99a500d`.
 
-[Whirld 0.3.0](https://github.com/cercanasystems/whirld/releases/tag/v0.3.0)
-includes Prithvi flood support, bounded-memory segmentation, and RemoteCLIP
-RN50/ViT-L/14 variants. Published wheel/source assets and checksums are verified.
-See [flood support](docs/flood-model.md),
+It retains Prithvi flood support, bounded-memory segmentation and RemoteCLIP
+RN50/ViT-L/14 variants introduced in 0.3.0. See
+[flood support](docs/flood-model.md),
 [segmentation streaming](docs/segmentation-streaming.md), and
 [model variants](docs/model-variants.md).
-
-The 0.4.0 candidate adds [local GeoTIFF streaming](docs/local-streaming.md)
-for all three workflows and a [labeled evaluation suite](docs/evaluation.md) with
-a small, hash-pinned HLS burn-scar baseline and separate validation/test metrics.
-These additions are absent from the published 0.3.0 artifacts.
 
 Provider checks now reject unsupported operations before expensive work with
 `UnsupportedOperationError` (CLI exit 7, HTTP 422). Direct backend callers must
@@ -164,25 +158,25 @@ quantized variants.
 
 ---
 
-## Install the previous published release (0.3.0)
+## Install 0.4.0 from downloaded assets
 
 Download the wheel, source archive and `SHA256SUMS` from the
-[0.3.0 release](https://github.com/cercanasystems/whirld/releases/tag/v0.3.0).
+[0.4.0 release](https://github.com/cercanasystems/whirld/releases/tag/v0.4.0).
 Verify checksums before installing; see the [release guide](docs/releases.md).
 With Python 3.13.7 and the downloaded wheel in the current directory:
 
 ```bash
 python3.13 -m venv .venv
-.venv/bin/python -m pip install ./whirld-0.3.0-py3-none-any.whl
+.venv/bin/python -m pip install ./whirld-0.4.0-py3-none-any.whl
 .venv/bin/whirld --help
 .venv/bin/whirld pull clay-v1
 ```
 
 Install optional model/server runtimes from the wheel, for example
-`.venv/bin/python -m pip install './whirld-0.3.0-py3-none-any.whl[remoteclip]'`.
+`.venv/bin/python -m pip install './whirld-0.4.0-py3-none-any.whl[remoteclip]'`.
 Other extras are `hf`, `prithvi` and `serve`; model weights download separately.
-The 0.4.0 first-result commands and local streaming require the candidate
-installation above. The larger source examples use the pinned development
+For the RN50 doctor/demo starter, use the pinned CPU profile in the quickstart
+above. The larger source examples use the pinned development
 environment below. PyPI publication is separate. See [release notes](CHANGELOG.md)
 for compatibility and verification.
 
@@ -368,7 +362,7 @@ disk summary. Defaults retain the best five matches; `--all` / `top_k=None` reta
 all threshold-passing chips. Completed features are sorted on disk, then written
 incrementally. See [classification streaming](docs/classification-streaming.md)
 for memory/disk budgets, exact options and publication guarantees.
-Local raster support is included in the [0.4.0 candidate](docs/local-streaming.md);
+Local raster support is included in [0.4.0](docs/local-streaming.md);
 the guide includes runnable embedding, classification and segmentation commands.
 
 ## Bounded-memory raster embeddings
@@ -444,7 +438,7 @@ src/whirld/
     stac_auth.py      StacAccessPolicy: per-read credentials + GDAL scope
     scene.py          Typed raster scenes and source adapter contract
     cog.py            Direct COG metadata + eager/windowed adapters
-    local.py          Local GeoTIFF headers + bounded windows (0.4.0 candidate)
+    local.py          Local GeoTIFF headers + bounded windows (0.4.0)
     input.py          Typed local/STAC/direct-COG routing
     stac_stream.py    Shared resource lifetime + normalized chip batches
     embedding_stream.py EmbeddingStreamWriter: staged incremental NPY/JSON output

@@ -1,14 +1,22 @@
 # Changelog
 
-## 0.4.0 — pending
+## 0.4.0 — 2026-11-30
 
-Release candidate only: no 0.4.0 tag or assets have been published. This release
-preparation groups [PR #30](https://github.com/cercanasystems/whirld/pull/30)
-(local streaming), [#31](https://github.com/cercanasystems/whirld/pull/31)
-(evaluation), [#32](https://github.com/cercanasystems/whirld/pull/32)
-(onboarding) and [#33](https://github.com/cercanasystems/whirld/pull/33)
-(provider contracts). Manual PR merge and separate publication approval remain
-required. Install the immutable candidate via the [quickstart](docs/quickstart.md).
+The release groups
+[PR #30](https://github.com/cercanasystems/whirld/pull/30) (local streaming),
+[#31](https://github.com/cercanasystems/whirld/pull/31) (evaluation),
+[#32](https://github.com/cercanasystems/whirld/pull/32) (onboarding) and
+[#33](https://github.com/cercanasystems/whirld/pull/33) (provider contracts),
+prepared in manually merged [PR #34](https://github.com/cercanasystems/whirld/pull/34).
+See the [release guide](docs/releases.md) for final asset verification and the
+[quickstart](docs/quickstart.md) for the starter runtime. PyPI publication is separate.
+
+[Published 0.4.0](https://github.com/cercanasystems/whirld/releases/tag/v0.4.0)
+on 2026-11-30 at 10:58:23 UTC from approved merge `99a500d`. The annotated tag
+and downloaded wheel/source assets match the approved commit and sealed hashes.
+Fresh Python 3.13.7 uv and pip installations from the public wheel pass
+dependency, doctor and real RN50 demo checks. See the release guide for exact hashes and
+verification scope.
 
 ### Included
 
