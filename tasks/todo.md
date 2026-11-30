@@ -14,8 +14,8 @@ and unrelated files remain untouched. PyPI publication was not included.
       release with wheel, source distribution and SHA256SUMS.~~
 - [x] ~~Download public assets and independently verify checksums, version, tag
       identity and installed behavior; record URL, commit and hashes.~~
-- [ ] Update release/install status, TODO and progress on the separate docs branch,
-      verify published install commands and open a manual-review docs PR.
+- [x] ~~Update release/install status, TODO and progress on the separate docs branch,
+      verify published install commands and open a manual-review docs PR.~~
 
 ### Review
 
@@ -32,7 +32,9 @@ are cached and freshly verified, with no model download. Full candidate suite
 remains **1472 passed / 12 skipped, 93.53% coverage**; approved merge code matches
 that candidate. Publication adds no application code. Independent live-release,
 artifact and local-work-preservation review passes. See the release guide and
-progress log for final hashes and evidence boundaries.
+progress log for final hashes and evidence boundaries. Documentation is committed
+and pushed on its matching upstream in
+[PR #35](https://github.com/cercanasystems/whirld/pull/35), awaiting manual merge.
 
 ## Release 0.4.0 preparation
 

@@ -41,7 +41,9 @@ result remains applicable without rerunning the suite for publication docs.
 Updated current install/status documentation on `docs/0.4.0-publication`, keeping
 candidate measurements historical. Independent release/tag/assets review passes;
 all 19 protected root workspace files retain their original hashes. The blog
-branch remains local without an upstream. No PyPI upload or automatic PR merge.
+branch remains local without an upstream. Committed/pushed the matching docs
+upstream and opened [PR #35](https://github.com/cercanasystems/whirld/pull/35),
+awaiting manual merge. No PyPI upload or automatic PR merge.
 
 ## 2026-11-25 — Release 0.4.0 preparation
 
