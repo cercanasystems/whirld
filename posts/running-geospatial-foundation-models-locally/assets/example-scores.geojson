@@ -1,0 +1,192 @@
+{
+  "type": "FeatureCollection",
+  "source_crs": "EPSG:32610",
+  "model": "remoteclip-rn50",
+  "model_version": "1.0.0",
+  "whirld_version": "0.4.0",
+  "query": "a satellite image of farmland",
+  "queries": [
+    "a satellite image of farmland",
+    "a satellite image of a forest",
+    "a satellite image of water",
+    "a satellite image of an urban area"
+  ],
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -121.55112198619416,
+              38.54512195775794
+            ],
+            [
+              -121.52542568512692,
+              38.54480107495328
+            ],
+            [
+              -121.52501330157223,
+              38.56498135314095
+            ],
+            [
+              -121.55071678275334,
+              38.56530246643179
+            ],
+            [
+              -121.55112198619416,
+              38.54512195775794
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "score": 0.08487119525671005,
+        "query": "a satellite image of farmland",
+        "scores": {
+          "a satellite image of farmland": 0.08487119525671005,
+          "a satellite image of a forest": 0.00025877609732560813,
+          "a satellite image of water": 0.02580355852842331,
+          "a satellite image of an urban area": 0.8890663981437683
+        },
+        "model": "remoteclip-rn50",
+        "chip_index": 2,
+        "row": 1,
+        "col": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -121.55071678275334,
+              38.56530246643179
+            ],
+            [
+              -121.52501330157223,
+              38.56498135314095
+            ],
+            [
+              -121.52460050497943,
+              38.585161557835214
+            ],
+            [
+              -121.55031117346071,
+              38.58548290173932
+            ],
+            [
+              -121.55071678275334,
+              38.56530246643179
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "score": 0.007450681179761887,
+        "query": "a satellite image of farmland",
+        "scores": {
+          "a satellite image of farmland": 0.007450681179761887,
+          "a satellite image of a forest": 0.0009914374677464366,
+          "a satellite image of water": 0.015095092356204987,
+          "a satellite image of an urban area": 0.9764629006385803
+        },
+        "model": "remoteclip-rn50",
+        "chip_index": 0,
+        "row": 0,
+        "col": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -121.52542568512692,
+              38.54480107495328
+            ],
+            [
+              -121.49972979665047,
+              38.54447455480376
+            ],
+            [
+              -121.49931023342914,
+              38.56465459845812
+            ],
+            [
+              -121.52501330157223,
+              38.56498135314095
+            ],
+            [
+              -121.52542568512692,
+              38.54480107495328
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "score": 0.007079571485519409,
+        "query": "a satellite image of farmland",
+        "scores": {
+          "a satellite image of farmland": 0.007079571485519409,
+          "a satellite image of a forest": 0.0007430334226228297,
+          "a satellite image of water": 0.17481908202171326,
+          "a satellite image of an urban area": 0.8173583149909973
+        },
+        "model": "remoteclip-rn50",
+        "chip_index": 3,
+        "row": 1,
+        "col": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -121.52501330157223,
+              38.56498135314095
+            ],
+            [
+              -121.49931023342914,
+              38.56465459845812
+            ],
+            [
+              -121.4988902499841,
+              38.58483456848972
+            ],
+            [
+              -121.52460050497943,
+              38.585161557835214
+            ],
+            [
+              -121.52501330157223,
+              38.56498135314095
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "score": 0.0014342652866616845,
+        "query": "a satellite image of farmland",
+        "scores": {
+          "a satellite image of farmland": 0.0014342652866616845,
+          "a satellite image of a forest": 0.0006220436189323664,
+          "a satellite image of water": 0.27423956990242004,
+          "a satellite image of an urban area": 0.7237042188644409
+        },
+        "model": "remoteclip-rn50",
+        "chip_index": 1,
+        "row": 0,
+        "col": 1
+      }
+    }
+  ]
+}

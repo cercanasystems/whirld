@@ -8,6 +8,13 @@ Reviewed at the start of each session.
 - When asked for a deep project review, cover the whole codebase and its operating
   assumptions. Do not narrow the review to recent changes unless explicitly asked.
 
+## Community introductions
+
+- A first community post must introduce the project, the problem it addresses
+  and the people it serves before presenting a demo. Do not assume readers know
+  the development history or why a particular result matters. Use the walkthrough
+  as supporting evidence, with detailed setup secondary to the introduction.
+
 ## Preserve encapsulation during remediation
 
 - Unsupported methods on concrete providers are a valid shared-interface pattern.
@@ -93,3 +100,10 @@ verify, say "let me check" — don't assert.
   explicit user approval after the changes are reviewed and manually merged.
   Discussing a version milestone or asking to implement it does not authorize
   automatically merging its PR or publishing its release.
+
+## Imagery discovery scope
+
+- Keep catalog discovery and scene selection with the caller. Whirld accepts
+  selected STAC items or raster inputs and prepares them for inference. A question
+  about bounding-box reads is not a reason to expand into discovery, cloud-cover
+  ranking or mosaicking; do not propose that expansion without an explicit need.

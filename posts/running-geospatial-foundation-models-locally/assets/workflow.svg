@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1400" height="500" viewBox="0 0 1008 360" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Whirld blog asset renderer</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 360 
+L 1008 360 
+L 1008 0 
+L 0 0 
+z
+" style="fill: #f5f7f8"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 50.4 113.04 
+L 244.8 113.04 
+Q 252 113.04 252 120.24 
+L 252 237.6 
+Q 252 244.8 244.8 244.8 
+L 50.4 244.8 
+Q 43.2 244.8 43.2 237.6 
+L 43.2 120.24 
+Q 43.2 113.04 50.4 113.04 
+z
+" clip-path="url(#p9ede962c65)" style="fill: #ffffff; stroke: #cbd7dd; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 259.037227 179.28 
+Q 266.400391 179.28 272.086505 179.28 
+" clip-path="url(#p9ede962c65)" style="fill: none; stroke: #2d8a80; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 266.486505 176.48 
+L 272.086505 179.28 
+L 266.486505 182.08 
+z
+" clip-path="url(#p9ede962c65)" style="fill: #2d8a80; stroke: #2d8a80; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 288 113.04 
+L 482.4 113.04 
+Q 489.6 113.04 489.6 120.24 
+L 489.6 237.6 
+Q 489.6 244.8 482.4 244.8 
+L 288 244.8 
+Q 280.8 244.8 280.8 237.6 
+L 280.8 120.24 
+Q 280.8 113.04 288 113.04 
+z
+" clip-path="url(#p9ede962c65)" style="fill: #ffffff; stroke: #cbd7dd; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 496.637227 179.28 
+Q 504.000391 179.28 509.686505 179.28 
+" clip-path="url(#p9ede962c65)" style="fill: none; stroke: #2d8a80; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 504.086505 176.48 
+L 509.686505 179.28 
+L 504.086505 182.08 
+z
+" clip-path="url(#p9ede962c65)" style="fill: #2d8a80; stroke: #2d8a80; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 525.6 113.04 
+L 720 113.04 
+Q 727.2 113.04 727.2 120.24 
+L 727.2 237.6 
+Q 727.2 244.8 720 244.8 
+L 525.6 244.8 
+Q 518.4 244.8 518.4 237.6 
+L 518.4 120.24 
+Q 518.4 113.04 525.6 113.04 
+z
+" clip-path="url(#p9ede962c65)" style="fill: #ffffff; stroke: #cbd7dd; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 734.237227 179.28 
+Q 741.600391 179.28 747.286505 179.28 
+" clip-path="url(#p9ede962c65)" style="fill: none; stroke: #2d8a80; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 741.686505 176.48 
+L 747.286505 179.28 
+L 741.686505 182.08 
+z
+" clip-path="url(#p9ede962c65)" style="fill: #2d8a80; stroke: #2d8a80; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 763.2 113.04 
+L 957.6 113.04 
+Q 964.8 113.04 964.8 120.24 
+L 964.8 237.6 
+Q 964.8 244.8 957.6 244.8 
+L 763.2 244.8 
+Q 756 244.8 756 237.6 
+L 756 120.24 
+Q 756 113.04 763.2 113.04 
+z
+" clip-path="url(#p9ede962c65)" style="fill: #ffffff; stroke: #cbd7dd; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 49.68 278.64 
+L 958.32 278.64 
+Q 964.8 278.64 964.8 285.12 
+L 964.8 318.24 
+Q 964.8 324.72 958.32 324.72 
+L 49.68 324.72 
+Q 43.2 324.72 43.2 318.24 
+L 43.2 285.12 
+Q 43.2 278.64 49.68 278.64 
+z
+" clip-path="url(#p9ede962c65)" style="fill: #e1eeeb"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 23px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173344" x="43.2" y="45.556406" transform="rotate(-0 43.2 45.556406)">From imagery to georeferenced results</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 12.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #506575" x="43.2" y="74.866078" transform="rotate(-0 43.2 74.866078)">Whirld handles the model-specific preparation.</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #2d8a80" x="57.6" y="137.197656" transform="rotate(-0 57.6 137.197656)">01</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 16.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173344" x="57.6" y="168.928086" transform="rotate(-0 57.6 168.928086)">Imagery</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #435f70" transform="translate(57.6 204.506719)">GeoTIFF / STAC / COG</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #435f70" transform="translate(57.6 220.269844)">Spectral bands + grid</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #2d8a80" x="295.2" y="137.197656" transform="rotate(-0 295.2 137.197656)">02</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 16.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173344" x="295.2" y="168.929391" transform="rotate(-0 295.2 168.929391)">Band contract</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #435f70" transform="translate(295.2 205.012031)">Select bands · normalize</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #435f70" transform="translate(295.2 220.269844)">Resample · make chips</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #2d8a80" x="532.8" y="137.197656" transform="rotate(-0 532.8 137.197656)">03</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 16.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173344" x="532.8" y="168.929391" transform="rotate(-0 532.8 168.929391)">Model adapter</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #435f70" transform="translate(532.8 203.994844)">Clay · RemoteCLIP · Prithvi</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #435f70" transform="translate(532.8 220.269844)">Run a supported operation</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #2d8a80" x="770.4" y="137.197656" transform="rotate(-0 770.4 137.197656)">04</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 16.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173344" x="770.4" y="168.929391" transform="rotate(-0 770.4 168.929391)">Usable output</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #435f70" transform="translate(770.4 203.994844)">Embeddings · GeoJSON · masks</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #435f70" transform="translate(770.4 220.269844)">Preserve spatial metadata</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 11.1px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173344" x="57.6" y="297.363832" transform="rotate(-0 57.6 297.363832)">Disk streaming:</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 11.1px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173344" x="183.6" y="297.363832" transform="rotate(-0 183.6 297.363832)">Read bounded windows  →  infer  →  write incrementally</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 9.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #435f70" x="57.6" y="315.642164" transform="rotate(-0 57.6 315.642164)">Total memory still includes the model, framework and raster decoder buffers.</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #506575" x="43.2" y="349.24834" transform="rotate(-0 43.2 349.24834)">Illustrative workflow. Streaming needs compatible north-up projected grids; STAC assets share a CRS.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p9ede962c65">
+   <rect x="0" y="0" width="1008" height="360"/>
+  </clipPath>
+ </defs>
+</svg>

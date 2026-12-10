@@ -1,3 +1,76 @@
+## Blog introduction revision — 2026-11-28
+
+Continue on the local-only blog branch. The user clarified that this is Whirld's
+introduction to the community; the initial draft opens too abruptly with results.
+
+- [x] ~~Reframe the opening and structure around what Whirld is, the practical
+      problem it addresses and its intended readers; introduce the demo afterward.~~
+- [x] ~~Keep technical setup secondary, add an appropriate community-facing close,
+      and align the title, editorial brief and asset index with the introduction.~~
+- [x] ~~Check facts, release wording, links and length; record the correction in
+      lessons and retain the local-only/no-push/no-publication boundary.~~
+
+### Review
+
+Rewrote the post as a 608-word first community introduction with a new title.
+Project identity, audience, imagery-preparation problem and supported workflows
+now precede the demo. Full installation remains in the linked snippet; the
+article's two commands are explicitly an excerpt, avoiding a second demo run into
+an existing directory. The close invites concrete community feedback. Editorial
+purpose, asset placement and both post indexes match the revised structure.
+
+Independent editorial/factual review is clear. Latest published release was
+rechecked as 0.3.0 on 2026-11-28; candidate wording remains accurate. Relative
+links, length, shell syntax and diff checks pass. All original media hashes remain
+unchanged. Captured the introduction-versus-walkthrough correction in lessons.
+No application changes, commit, upstream, push, PR or publication.
+
+Plan recorded before rewriting. Existing genuine media and provenance remain
+unchanged; this is an editorial revision rather than new inference or app work.
+
+
+## Local blog assets — 2026-11-26
+
+Branch: `posts/geospatial-foundation-models-locally`, based on merged PR #34
+at `99a500d`. User explicitly requests a local-only branch and a `posts/` folder.
+No upstream, push, PR or publication. Re-read AGENTS.md/lessons and keep an
+independent factual/compliance reviewer involved. Latest published release is
+still 0.3.0; the draft must distinguish the verified 0.4.0 candidate.
+
+- [x] ~~Create `posts/running-geospatial-foundation-models-locally/` with a concise
+      editorial brief, a 500–700-word working draft and runnable candidate setup
+      snippet. Lead with a real result and preserve limitations and release status.~~
+- [x] ~~Assemble an authentic result image and self-contained preview/data, plus
+      an original editable cover and workflow graphic with exportable PNGs.
+      Include captions, alt text, provenance and image/data attribution; do not
+      fabricate satellite imagery or model results.~~
+- [x] ~~Render/inspect the graphics, check links/dimensions/data/snippet accuracy,
+      review claims against current implementation and verification records, and
+      record the local asset index/results. Leave work local for review.~~
+
+### Review
+
+Created `posts/geospatial-foundation-models-locally` locally from merged main
+99a500d with no upstream. The post directory includes a 585-word draft, editorial
+brief, runnable candidate setup snippet, eight media/data assets, captions/alt
+text, attribution and a portable SHA-256 provenance manifest. Cover1200x630 and
+workflow1400x500 have editable SVG and PNG exports. The actual result screenshot,
+HTML and GeoJSON are unchanged copies; the map SVG is extracted from the verified
+candidate preview. Original cover layout uses the recorded image/overlays; no
+imagery or predictions were fabricated.
+
+Rendered PNGs were visually inspected. Dimensions/XML/self-contained SVG images,
+asset hashes, copied-source equality, four normalized score vectors and geographic
+geometry, all relative links, draft length, shell syntax and diff checks pass.
+Candidate0.4/live0.3 wording and public-data attribution are explicit. No raw
+private run report or machine-specific paths are included. Application source
+and dependencies are unchanged; no application test rerun was needed for these
+editorial assets. Work remains local with no push, PR or publication.
+
+Plan recorded before asset creation. This task changes editorial assets and
+tracking only; application code and release publication remain separate.
+
+
 ## Release 0.4.0 preparation
 
 Branch: `release/0.4.0`, from main `30eb838` after manually merged PR #33.
