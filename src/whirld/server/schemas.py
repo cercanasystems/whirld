@@ -11,6 +11,9 @@ from typing import Literal
 from fastapi import UploadFile
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
+from ..core.text_embedding import TextEmbeddingInputs
+from ..models.providers import Operation, OperationOutput
+
 
 class RasterRequest(BaseModel):
     """Multipart raster upload and model selection shared by inference routes."""
@@ -51,6 +54,12 @@ class ClassifyRequest(RasterRequest):
         if any(not value.strip() for value in values):
             raise ValueError("query entries must not be empty")
         return values
+
+
+class TextEmbedRequest(TextEmbeddingInputs):
+    """JSON text inputs with strict model identity and inherited batch validation."""
+
+    model: str = Field(min_length=1, pattern=r"^[a-z0-9][a-z0-9.-]*$")
 
 
 class SegmentRequest(RasterRequest):
@@ -96,6 +105,8 @@ class ModelInfo(BaseModel):
     sensors: list[str]
     installed: bool
     loaded: bool
+    operations: list[Operation] = Field(default_factory=list)
+    outputs: dict[Operation, OperationOutput] = Field(default_factory=dict)
 
 
 class ModelsResponse(BaseModel):

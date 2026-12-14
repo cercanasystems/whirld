@@ -15,6 +15,7 @@ from ..logging_setup import configure_logging, record_usage
 from ..models.base import InferenceContext, detect_device
 from ..models.loader import load_backend
 from .chips import ChipSet
+from .embedding_space import EmbeddingSpace
 from .fetch import ModelStore
 from .inference_metadata import chip_latlons, warn_cpu
 from .options import CogOptions, InferenceOptions, StreamingEmbeddingOptions
@@ -103,7 +104,8 @@ class EmbeddingStream:
         try:
             entry = self._store.registry.get(model)
             entry.require_operation("embed")
-            dimension = entry.output.embed_dim
+            resolved_output = entry.output_for("embed")
+            dimension = resolved_output.embed_dim
             if dimension is None:
                 raise BackendContractError(
                     f"Model '{model}' contract: embedding dimension is missing."
@@ -174,6 +176,11 @@ class EmbeddingStream:
                     embed_dim=dimension,
                     chip_size_px=size,
                     resolution_m=reader.resolution_m,
+                    embedding_space=(
+                        EmbeddingSpace.from_model(entry, manifest)
+                        if resolved_output.normalization == "l2"
+                        else None
+                    ),
                 )
                 with EmbeddingStreamWriter(
                     output, chip_count=count, metadata=metadata

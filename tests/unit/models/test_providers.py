@@ -20,7 +20,12 @@ from whirld.core.registry import ModelEntry
 from whirld.errors import RegistryError, UnsupportedOperationError, WhirldError
 from whirld.models.base import ModelBackend
 from whirld.models.loader import load_backend
-from whirld.models.providers import Operation, ProviderCatalog
+from whirld.models.providers import (
+    Operation,
+    OperationOutput,
+    ProviderCatalog,
+    RemoteCLIPProvider,
+)
 
 
 def _document(name: str) -> dict[str, Any]:
@@ -49,17 +54,134 @@ def test_bundled_provider_conformance(
     entry = ModelEntry.from_registry_data(_document(name))
     definition = ProviderCatalog.get(entry.backend)
     assert definition.id == provider_id
-    assert definition.operations == (operation,)
+    supported = (
+        ("classify", "embed", "embed_text")
+        if provider_id == "remoteclip"
+        else (operation,)
+    )
+    assert definition.operations == supported
+    assert entry.supported_operations == supported
     assert definition.optional_extra == extra
-    entry.require_operation(operation)
-    for unsupported in cast(tuple[Operation, ...], ("embed", "classify", "segment")):
-        if unsupported == operation:
+    for available in definition.operations:
+        entry.require_operation(available)
+    for unsupported in cast(
+        tuple[Operation, ...], ("embed", "embed_text", "classify", "segment")
+    ):
+        if unsupported in supported:
             continue
         with pytest.raises(UnsupportedOperationError) as raised:
             entry.require_operation(unsupported)
         assert raised.value.model == name
         assert raised.value.operation == unsupported
-        assert raised.value.supported_operations == (operation,)
+        assert raised.value.supported_operations == supported
+
+
+@pytest.mark.parametrize(
+    ("name", "architecture", "dimension"),
+    [
+        ("remoteclip-rn50", "RN50", 1024),
+        ("remoteclip", "ViT-B-32", 512),
+        ("remoteclip-vit-l14", "ViT-L-14", 768),
+    ],
+)
+def test_remoteclip_operation_outputs_preserve_legacy_registry_identity(
+    name: str, architecture: str, dimension: int
+) -> None:
+    """One cached classification entry describes both shared-space encoders."""
+    entry = ModelEntry.from_registry_data(_document(name))
+    original = entry.model_dump(mode="json")
+    fingerprint = entry.fingerprint()
+    expected = OperationOutput(
+        type="embedding",
+        format="npy",
+        dtype="float32",
+        embed_dim=dimension,
+        normalization="l2",
+    )
+    assert entry.output_for("embed") == expected
+    assert entry.output_for("embed_text") == expected
+    assert RemoteCLIPProvider.embedding_dimension(architecture) == dimension
+    assert entry.output_for("classify") == OperationOutput(
+        type="scores", format="geojson", dtype="float32"
+    )
+    assert entry.category == "classification"
+    assert entry.output.embed_dim is None
+    assert entry.model_dump(mode="json") == original
+    assert entry.fingerprint() == fingerprint
+    with pytest.raises(ValidationError):
+        expected.embed_dim = 1
+
+
+@pytest.mark.parametrize(
+    ("name", "operation", "dimension", "classes"),
+    [
+        ("clay-v1", "embed", 512, None),
+        ("clay-v1.5", "embed", 1024, None),
+        ("prithvi-flood", "segment", None, 2),
+    ],
+)
+def test_single_operation_outputs_retain_declared_primary_contract(
+    name: str, operation: Operation, dimension: int | None, classes: int | None
+) -> None:
+    """Adding alternate RemoteCLIP outputs leaves existing providers unchanged."""
+    entry = ModelEntry.from_registry_data(_document(name))
+    output = entry.output_for(operation)
+    assert output.type == entry.output.type
+    assert output.format == entry.output.format
+    assert output.dtype == entry.output.dtype
+    assert output.embed_dim == dimension
+    assert output.classes == classes
+    assert output.normalization is None
+
+
+@pytest.mark.parametrize("operation", ["embed", "embed_text"])
+def test_embedding_dimensions_cannot_bypass_architecture_allowlist(
+    operation: Operation,
+) -> None:
+    """An edited typed entry cannot select external code through output discovery."""
+    from whirld.errors import SecurityError
+
+    entry = ModelEntry.from_registry_data(_document("remoteclip-rn50"))
+    edited = entry.model_copy(update={"model_name": "hf-hub:external/encoder"})
+    with pytest.raises(SecurityError):
+        edited.output_for(operation)
+
+
+@pytest.mark.parametrize("name", ["clay-v1", "clay-v1.5", "prithvi-flood"])
+def test_unsupported_output_discovery_has_the_same_domain_error(name: str) -> None:
+    """Consumers cannot infer text capability from primary output shape alone."""
+    entry = ModelEntry.from_registry_data(_document(name))
+    with pytest.raises(UnsupportedOperationError) as caught:
+        entry.output_for("embed_text")
+    assert caught.value.model == name
+    assert caught.value.supported_operations == entry.supported_operations
+
+
+@pytest.mark.parametrize("dimension", [None, 0, -1, True, 512.5])
+def test_operation_embedding_output_requires_positive_integer_width(
+    dimension: object,
+) -> None:
+    """Resolved vector metadata cannot hide missing or ambiguous dimensions."""
+    with pytest.raises(ValidationError):
+        OperationOutput.model_validate(
+            {"type": "embedding", "format": "npy", "embed_dim": dimension}
+        )
+
+
+def test_nonembedding_outputs_cannot_claim_vector_normalization() -> None:
+    """Prompt probabilities are not interchangeable with normalized vectors."""
+    with pytest.raises(ValidationError, match="Only embedding"):
+        OperationOutput(type="scores", format="geojson", normalization="l2")
+
+
+def test_programmatically_invalid_output_becomes_a_registry_domain_error() -> None:
+    """Invalid edited metadata fails during output resolution before model work."""
+    entry = ModelEntry.from_registry_data(_document("clay-v1"))
+    edited = entry.model_copy(
+        update={"output": entry.output.model_copy(update={"embed_dim": None})}
+    )
+    with pytest.raises(RegistryError, match="Invalid operation output"):
+        edited.output_for("embed")
 
 
 def test_schema_and_catalog_have_identical_closed_backend_ids() -> None:

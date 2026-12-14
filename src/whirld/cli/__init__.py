@@ -23,6 +23,7 @@ from .commands.classify import classify_command
 from .commands.demo import demo_command
 from .commands.doctor import doctor_command
 from .commands.embed import embed_command
+from .commands.embed_text import embed_text_command
 from .commands.info import info_command
 from .commands.list import list_command
 from .commands.pull import pull_command
@@ -86,6 +87,7 @@ app.command("list")(_handle_errors(list_command))
 app.command("info")(_handle_errors(info_command))
 app.command("rm")(_handle_errors(rm_command))
 app.command("embed")(_handle_errors(embed_command))
+app.command("embed-text")(_handle_errors(embed_text_command))
 app.command("classify")(_handle_errors(classify_command))
 app.command("segment")(_handle_errors(segment_command))
 app.command("serve")(_handle_errors(serve_command))

@@ -84,4 +84,4 @@ def test_streaming_rejects_nonembedding_model(
 ) -> None:
     """Unsupported capabilities fail before acquiring weights or reading assets."""
     with pytest.raises(UnsupportedOperationError, match="embed"):
-        whirld.embed_to_disk(stac_item, model="remoteclip", device="cpu")
+        whirld.embed_to_disk(stac_item, model="prithvi-flood", device="cpu")

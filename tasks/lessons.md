@@ -84,6 +84,10 @@ verify, say "let me check" — don't assert.
 - Create and verify the feature branch before starting implementation work or
   delegating file edits. Initial read-only inspection may happen on main, but
   report the verified branch explicitly so the working context is clear.
+- If the shared checkout changes branches during work, pause edits and isolate
+  the feature in a worktree on its named branch. Use that worktree explicitly
+  for every agent and command, and report both paths so a checkout on main cannot
+  be mistaken for the implementation location. Leave main and user files intact.
 
 ## Manual PR merges and release approval
 

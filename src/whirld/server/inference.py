@@ -10,6 +10,7 @@ from .._version import __version__
 from ..core.session import ModelSession
 from ..errors import WhirldError
 from ..io.raster import read_raster_from_bytes
+from ..io.text_embedding import TextEmbeddingDocument
 from ..models.providers import Operation
 from .responses import (
     classification_response,
@@ -23,6 +24,7 @@ from .schemas import (
     ModelInfo,
     ModelsResponse,
     SegmentRequest,
+    TextEmbedRequest,
 )
 
 
@@ -89,6 +91,7 @@ class InferenceService:
         infos = []
         for name in store.registry.available():
             entry = store.registry.get(name)
+            operations = entry.supported_operations
             infos.append(
                 ModelInfo(
                     name=entry.name,
@@ -98,6 +101,11 @@ class InferenceService:
                     sensors=entry.supported_sensors(),
                     installed=store.is_installed(name),
                     loaded=name in loaded,
+                    operations=list(operations),
+                    outputs={
+                        operation: entry.output_for(operation)
+                        for operation in operations
+                    },
                 )
             )
         return ModelsResponse(models=infos)
@@ -142,6 +150,32 @@ class InferenceService:
             batch_size=options.batch_size,
         )
         return embedding_response(result, options.format)
+
+    async def embed_text(self, options: TextEmbedRequest) -> TextEmbeddingDocument:
+        """Encode texts off-loop under the same admission slot as raster inference.
+
+        Args:
+            options: Validated ordered text inputs and model/batch selection.
+
+        Returns:
+            Typed JSON vectors and metadata; no disk output is created.
+
+        Raises:
+            WhirldError: Closed service, unsupported task or failed inference.
+        """
+        async with self._slots:
+            self._ensure_open()
+            await self._require_operation(options.model, "embed_text")
+            return await to_thread.run_sync(self._embed_text, options)
+
+    def _embed_text(self, options: TextEmbedRequest) -> TextEmbeddingDocument:
+        """Run text inference and serialization with this service's warm session."""
+        return api.embed_text_session(
+            options.texts,
+            model=options.model,
+            session=self._session,
+            batch_size=options.batch_size,
+        ).as_document()
 
     async def classify(self, options: ClassifyRequest) -> Response:
         """Materialize and classify an upload while serializing shared model access."""

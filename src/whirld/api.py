@@ -31,6 +31,7 @@ from .core import contract as contract_mod
 from .core import sensor as sensor_mod
 from .core.chips import ChipMeta, chip_raster, reassemble_mask
 from .core.classification_stream import ClassificationStream, DiskClassifyResult
+from .core.embedding_space import EmbeddingSpace
 from .core.embedding_stream import DiskEmbedResult, EmbeddingStream
 from .core.fetch import Manifest, ModelStore
 from .core.inference_metadata import (
@@ -54,10 +55,13 @@ from .core.options import (
 )
 from .core.registry import ModelEntry
 from .core.segmentation_stream import DiskSegmentResult, SegmentationStream
+from .core.session import ModelSession
+from .core.text_embedding import TextEmbeddingOptions, TextEmbeddingRunner
 from .errors import InvalidInputError, WhirldError
 from .io import output as output_mod
 from .io.input import RasterInput
 from .io.raster import RasterSource
+from .io.text_embedding import TextEmbedResult
 from .logging_setup import configure_logging, get_logger, record_usage
 from .models.base import InferenceContext, ModelBackend, detect_device
 from .models.loader import load_backend
@@ -269,6 +273,73 @@ def embed(
         input_type=source.kind,
         inference_options=InferenceOptions(batch_size=batch_size),
     )
+
+
+def embed_text(
+    texts: list[str],
+    *,
+    model: str,
+    output: str | Path | None = None,
+    fmt: str = "npy",
+    device: str | None = None,
+    batch_size: int | None = None,
+    write: bool = True,
+) -> TextEmbedResult:
+    """Encode ordered texts into a model's shared image/text embedding space.
+
+    Args:
+        texts: Strings in output-row order. Empty lists return an empty matrix;
+            blank/non-string entries are rejected. OpenCLIP truncates each text
+            to its native 77-token context, matching classification tokenization.
+        model: Installed RemoteCLIP model identifier.
+        output: Optional destination; defaults to MODEL_text_embeddings.npy/json.
+        fmt: NPY with a typed metadata sidecar, or one inline JSON document.
+        device: CPU, MPS, CUDA, or automatic selection for None.
+        batch_size: Positive per-call text batch size, or the backend default.
+        write: Whether to write output files; False returns only resident data.
+
+    Returns:
+        L2-normalized float32 vectors and metadata identifying the checkpoint,
+        architecture, normalization and original ordered texts.
+
+    Raises:
+        WhirldError: Invalid inputs, unsupported operation, absent installation,
+            malformed backend output or failed publication. Inputs/capabilities
+            are checked before model acquisition; no weights are downloaded.
+    """
+    options = TextEmbeddingOptions.from_arguments(
+        texts=texts, batch_size=batch_size, fmt=fmt
+    )
+    return TextEmbeddingRunner(device=device).run(
+        model, options, output=Path(output) if output is not None else None, write=write
+    )
+
+
+def embed_text_session(
+    texts: list[str],
+    *,
+    model: str,
+    session: ModelSession,
+    batch_size: int | None = None,
+) -> TextEmbedResult:
+    """Encode texts with an explicitly owned resident session without file output.
+
+    Args:
+        texts: Ordered text strings under the same validation/tokenizer policy
+            as embed_text.
+        model: Installed model supporting text embeddings.
+        session: Warm backend/store owner, shared by the HTTP inference service.
+        batch_size: Positive override that never mutates resident defaults.
+
+    Returns:
+        In-memory vectors and typed text metadata; no output paths are created.
+
+    Raises:
+        WhirldError: Invalid input, unavailable capability/installation or backend
+            contract failure. Resident capability is rechecked before execution.
+    """
+    options = TextEmbeddingOptions.from_arguments(texts=texts, batch_size=batch_size)
+    return TextEmbeddingRunner(session=session).run(model, options, write=False)
 
 
 def embed_to_disk(
@@ -1039,6 +1110,10 @@ def _embed_compute(
         resolution_m=p.translated.target_resolution_m,
         chipset=p.chipset,
     )
+    if p.entry.output_for("embed").normalization == "l2":
+        meta["embedding_space"] = EmbeddingSpace.from_model(
+            p.entry, p.manifest
+        ).model_dump(mode="json")
     out_path: Path | None = None
     meta_path: Path | None = None
     if write:

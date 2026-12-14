@@ -24,18 +24,30 @@ def info_command(
 
     Args:
         model: Model identifier.
-        as_json: If true, print the full registry entry as JSON.
+        as_json: If true, print the registry entry and resolved operations as JSON.
+
+    Raises:
+        WhirldError: The model, provider or operation metadata is invalid.
     """
     entry = Registry().get(model)
 
     if as_json:
-        console.print_json(json.dumps(entry.model_dump(mode="json")))
+        document = entry.model_dump(mode="json")
+        document["operations"] = list(entry.supported_operations)
+        document["operation_outputs"] = {
+            operation: entry.output_for(operation).model_dump(
+                mode="json", exclude_none=True
+            )
+            for operation in entry.supported_operations
+        }
+        console.print_json(json.dumps(document))
         return
 
     console.print(f"[bold]{entry.display_name}[/bold] ({entry.name})  v{entry.version}")
     if entry.description:
         console.print(entry.description.strip())
     console.print(f"Category:  {entry.category}")
+    console.print(f"Operations: {', '.join(entry.supported_operations)}")
     if governance.is_oss_license(entry.license):
         console.print(f"License:   {entry.license} (OSS)")
     else:
@@ -51,6 +63,16 @@ def info_command(
         f"Output:    {entry.output.type} "
         f"(dim {entry.output.embed_dim}, {entry.output.format})"
     )
+    for operation in entry.supported_operations:
+        output = entry.output_for(operation)
+        if output.type == "embedding":
+            normalization = (
+                f", {output.normalization}-normalized" if output.normalization else ""
+            )
+            console.print(
+                f"{operation}: {output.embed_dim}-dim {output.dtype} embeddings"
+                f"{normalization}"
+            )
     console.print(
         f"Chips:     {contract.chip_size_px}px @ {contract.target_resolution_m} m"
     )

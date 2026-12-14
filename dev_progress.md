@@ -6,6 +6,64 @@ remains.
 
 ---
 
+## 2026-12-14 — Pass 21: RemoteCLIP image and text embeddings
+
+Branch: `feat/remoteclip-embeddings`, from manually merged main `3db7a31`.
+Re-read AGENTS.md/lessons, recorded the plan before implementation and assigned
+independent provider, public-interface and ongoing OOP/compliance work. Feature
+edits live in an isolated worktree; the original main checkout and its user-owned
+HTML/Leonardtown output remain unchanged. Implementation stayed local until the
+user subsequently authorized commit, a new matching upstream and a PR. The user
+merges manually; release publication requires separate approval.
+
+RemoteCLIP's three existing checkpoints now support projected image and text
+embeddings: RN50 1024, ViT-B/32 512 and ViT-L/14 768 dimensions. Outputs are
+L2-normalized float32 vectors in input order. Provider objects own typed
+per-operation output contracts, while existing classification category/output,
+registry YAMLs, fingerprints, model installations and trust/architecture controls
+remain intact. The classification method's AST is unchanged from main.
+
+Image extraction uses existing eager/session/streaming/CLI/REST pipelines. Added
+typed `whirld.embed_text()`, `embed-text` and JSON `POST /embed/text`; text requests
+reuse the service's warm model and off-loop admission owner. Model discovery
+exposes operations and dimensions. Sidecars identify checkpoint, source revision,
+architecture, registry fingerprint and normalization, enabling explicit matching
+of image/text spaces. Ordered texts appear in requested outputs, not usage logs;
+text metadata has no artificial raster geometry. Empty text arrays skip model
+loading after installation/provenance checks. Tokenization retains OpenCLIP's
+77-token truncation policy. Explicit resource owners preserve
+batch defaults, malformed-output errors and ordinary output-publication rollback.
+
+All three installed pinned checkpoints pass independent direct OpenCLIP feature
+extraction on the bundled hash-pinned, masked Sentinel-2 sample. Maximum image
+errors are 0 / 0 / 2.38e-7 for RN50 / ViT-B/32 / ViT-L/14; text errors are
+3.02e-7 / 1.41e-7 / 8.01e-8. Classification probability error is zero for all
+three. Eager/streaming batches 1 and 3 agree within rtol=1e-4/atol=1e-5 with exact
+geometry/provenance. This verifies execution and numerical agreement, not
+retrieval accuracy. The documented Leonardtown RN50 command reads real public
+STAC/COG data and produces 12 by 1024 vectors; three prompt vectors produce a
+12 by 3 cosine matrix with identical feature-space identity. Maximum image/text
+unit-norm errors are 2.98e-7 / 1.19e-7 on that run.
+
+Thirty new public boundary/output tests pass, including one shared-backend image
+REST request followed by text inference, early unsupported rejection, ordering,
+privacy, empty inputs, cached snapshots and two-file rollback. Independent
+functional/OOP review is clear. Black, Ruff, mypy and all seven registry checks
+pass; a fresh 25-package base wheel environment exposes the new CLI/contracts
+without optional model libraries. Its dependency check and all existing installed
+clean-room local/STAC eager/streaming workflows pass outside the checkout.
+
+Final full suite: **1542 passed / 15 skipped, 93.75% coverage**; the three new
+gated actual-weight cases pass separately. Black checks 231 files, Ruff passes,
+mypy checks 100 source files including examples/scripts, and all seven registry
+documents plus diff checks pass. New documentation links, shell syntax and Python
+snippet formatting pass. Independent final functional/OOP/compliance review is
+clear; protected original user-file hashes are unchanged. The first sandboxed
+full-suite attempt could not bind local HTTP fixtures; the completed run used the
+required localhost/subprocess permissions. Dependencies and version are unchanged.
+The user has approved commit/push and PR creation from the feature worktree.
+Manual merge and release approval remain separate.
+
 ## 2026-11-30 — Release 0.4.0 published
 
 The user manually merged PR #34, then explicitly approved publication.

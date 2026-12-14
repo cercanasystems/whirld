@@ -30,10 +30,17 @@ adaptation remain inside the relevant backend.
 |---|---|---|
 | `clay-reference` | `embed` | Configurable positive embedding width and deterministic nonnegative seed; NumPy only. |
 | `clay` | `embed` | Clay v1.5 large: 1024 dimensions, patch size 8 and finite positive per-band wavelengths. |
-| `remoteclip` | `classify` | RGB input and one of the local RN50, ViT-B/32 or ViT-L/14 architectures; text prompts supplied per request. |
+| `remoteclip` | `classify`, `embed`, `embed_text` | RGB input for image operations; RN50, ViT-B/32 or ViT-L/14; projected embedding widths 1024, 512 or 768 respectively. |
 | `prithvi` | `segment` | Six optical bands, trusted declared checkpoint/config and 1–255 output classes; uint8 label 255 is reserved for nodata. |
 
 ## Unsupported operations
+
+In the development source, `ModelEntry.output_for(operation)` delegates typed
+output resolution to the provider. RemoteCLIP retains its primary classification
+registry metadata while exposing image/text embedding outputs with explicit
+dimensions and L2 normalization. Cached registry YAMLs and model installations
+are unchanged. `info` and REST model metadata expose the additional capabilities.
+See [RemoteCLIP embeddings](remoteclip-embeddings.md) for usage and release scope.
 
 For example, asking `clay-v1` to classify an image raises
 `UnsupportedOperationError`, identifies the requested operation and lists the

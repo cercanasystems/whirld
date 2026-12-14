@@ -25,21 +25,21 @@ from whirld.server import inference
 from whirld.server.app import create_app
 from whirld.server.inference import InferenceService
 
-_MODELS: tuple[tuple[str, Operation], ...] = (
-    ("clay-v1", "embed"),
-    ("clay-v1.5", "embed"),
-    ("remoteclip", "classify"),
-    ("remoteclip-rn50", "classify"),
-    ("remoteclip-vit-l14", "classify"),
-    ("prithvi-burn-scar", "segment"),
-    ("prithvi-flood", "segment"),
+_MODELS: tuple[tuple[str, tuple[Operation, ...]], ...] = (
+    ("clay-v1", ("embed",)),
+    ("clay-v1.5", ("embed",)),
+    ("remoteclip", ("classify", "embed", "embed_text")),
+    ("remoteclip-rn50", ("classify", "embed", "embed_text")),
+    ("remoteclip-vit-l14", ("classify", "embed", "embed_text")),
+    ("prithvi-burn-scar", ("segment",)),
+    ("prithvi-flood", ("segment",)),
 )
 _OPERATIONS: tuple[Operation, ...] = ("embed", "classify", "segment")
 _UNSUPPORTED = tuple(
     (model, operation, supported)
     for model, supported in _MODELS
     for operation in _OPERATIONS
-    if operation != supported
+    if operation not in supported
 )
 
 
@@ -87,12 +87,12 @@ def test_unsupported_task_fails_before_expensive_work(
     forbid_execution: None,
     model: str,
     operation: Operation,
-    supported: Operation,
+    supported: tuple[Operation, ...],
     mode: Literal["eager", "stream", "session", "cli", "rest"],
 ) -> None:
-    """Every bundled model rejects both other tasks with one domain contract."""
+    """Every bundled model rejects unavailable tasks with one domain contract."""
     expected = UnsupportedOperationError(
-        model, operation, supported_operations=(supported,)
+        model, operation, supported_operations=supported
     )
     source, output = tmp_path / "unread.tif", tmp_path / "output"
     if mode == "rest":
