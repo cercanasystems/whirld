@@ -31,8 +31,8 @@ and preprocessing contract. Keep existing classification scores unchanged.
       compatibility limits; update progress and this checklist. Run the full suite
       with >=80% coverage, Black/Ruff/types/registry checks and independent final
       OOP/compliance review in the Python 3.13.7 `.venv`.~~
-- [ ] Commit the verified feature, push a new same-name upstream and open a PR
-      against main for the user's manual review and merge.
+- [x] ~~Commit the verified feature, push a new same-name upstream and open a PR
+      against main for the user's manual review and merge.~~
 
 ### Review
 
@@ -58,7 +58,10 @@ lazy imports, new CLI/capability discovery and all existing installed clean-room
 workflows without optional model libraries. Documentation links/shell syntax and
 Python snippet formatting pass. Independent final OOP/compliance review is clear.
 The main checkout and both protected user files retain their original content.
-Commit, push and PR preparation are now explicitly authorized. No version bump,
+Committed the implementation as `e1692b6`, pushed the matching upstream
+`origin/feat/remoteclip-embeddings` and opened
+[PR #36](https://github.com/cercanasystems/whirld/pull/36). Hosted CI is tracked
+on the PR; stop for the user's manual review and merge. No version bump,
 dependency change, automatic merge or release is included.
 
 ## Release 0.4.0 publication — 2026-11-30

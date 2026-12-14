@@ -61,8 +61,10 @@ snippet formatting pass. Independent final functional/OOP/compliance review is
 clear; protected original user-file hashes are unchanged. The first sandboxed
 full-suite attempt could not bind local HTTP fixtures; the completed run used the
 required localhost/subprocess permissions. Dependencies and version are unchanged.
-The user has approved commit/push and PR creation from the feature worktree.
-Manual merge and release approval remain separate.
+After the user's explicit approval, committed the implementation as `e1692b6`,
+pushed the matching `origin/feat/remoteclip-embeddings` upstream and opened
+[PR #36](https://github.com/cercanasystems/whirld/pull/36). Hosted checks are tracked
+on the PR. Stop for manual review and merge; release approval remains separate.
 
 ## 2026-11-30 — Release 0.4.0 published
 
