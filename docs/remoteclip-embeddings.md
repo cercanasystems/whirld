@@ -1,9 +1,9 @@
 # Reusable RemoteCLIP image and text embeddings
 
-This is a development feature on `feat/remoteclip-embeddings`; the published
-0.4.0 wheel does not include these operations. Install the source branch to use
-the commands below. Existing `classify` behavior and model/checkpoint identities
-are preserved.
+These operations are included in the **0.5.0 candidate**, pending publication.
+The published 0.4.0 wheel does not include them. Use the release-candidate checkout
+below or the [candidate wheel instructions](releases.md#050-candidate-verification).
+Existing `classify` behavior and model/checkpoint identities are preserved.
 
 The same RemoteCLIP checkpoint can encode image chips and text descriptions into
 a shared feature space. Store image vectors once, then compare other image chips
@@ -23,7 +23,7 @@ Embedding similarity itself is not a probability or a calibrated land-cover scor
 
 ## Install and acquire weights
 
-From a checkout of this feature branch, with Python 3.13.7 and a `.venv`:
+From a checkout of the 0.5.0 release candidate, with Python 3.13.7 and a `.venv`:
 
 ```bash
 uv pip install --python .venv/bin/python --torch-backend cpu \

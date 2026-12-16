@@ -1,5 +1,130 @@
 # Releases
 
+## 0.5.0 candidate verification
+
+**Pending publication.** This candidate adds reusable RemoteCLIP image/text
+embeddings from merged PR #36 (`8469bd6`). Version 0.4.0 remains the latest
+published GitHub release; the existing public quickstart remains valid for that
+release. No 0.5.0 tag, GitHub assets or PyPI upload is created by preparation.
+The author manually merges the preparation PR and separately approves publication.
+
+RN50, ViT-B/32 and ViT-L/14 share their existing classification checkpoints with
+the new operations. Outputs are projected, L2-normalized float32 vectors with
+architecture/checkpoint/preprocessing identities. Classification probabilities,
+cached registry primary contracts and dependency pins remain unchanged. See the
+[changelog](../CHANGELOG.md) and [embedding guide](remoteclip-embeddings.md).
+
+### Build and install the candidate
+
+Use Python 3.13.7 from the release-preparation checkout. Build a source archive
+first, then build the wheel from it; verify local checksums before installation:
+
+```bash
+uv build --sdist --out-dir dist
+uv build dist/whirld-0.5.0.tar.gz --wheel --out-dir dist
+shasum -a 256 dist/whirld-0.5.0.tar.gz dist/whirld-0.5.0-py3-none-any.whl
+```
+
+From a new directory outside the checkout, substitute your built wheel's absolute
+path below. The immutable CPU starter profile is unchanged from the merged source:
+
+```bash
+uv venv --python 3.13.7 .venv
+uv pip install --python .venv/bin/python --torch-backend cpu \
+  -r https://raw.githubusercontent.com/cercanasystems/whirld/8469bd67728bbdb16c4575f521f2e0337f6cf867/requirements-quickstart.txt \
+  '/absolute/path/to/dist/whirld-0.5.0-py3-none-any.whl[remoteclip]'
+.venv/bin/whirld doctor
+.venv/bin/whirld demo --output quickstart-results
+.venv/bin/whirld embed-text --model remoteclip-rn50 \
+  --text 'a satellite image of water' --device cpu --output prompts.npy
+```
+
+The same candidate wheel/profile can be installed with Python-created venv/pip:
+
+```bash
+python3.13 -m venv .venv
+.venv/bin/python -m pip install \
+  --extra-index-url https://download.pytorch.org/whl/cpu \
+  -r https://raw.githubusercontent.com/cercanasystems/whirld/8469bd67728bbdb16c4575f521f2e0337f6cf867/requirements-quickstart.txt \
+  '/absolute/path/to/dist/whirld-0.5.0-py3-none-any.whl[remoteclip]'
+.venv/bin/python -m pip check
+.venv/bin/whirld doctor
+.venv/bin/whirld demo --output quickstart-results
+.venv/bin/whirld embed-text --model remoteclip-rn50 \
+  --text 'a satellite image of water' --device cpu --output prompts.npy
+```
+
+Model weights download separately (408.4 MB for RN50). Cached weights are verified
+and reused. Base wheel/source installations do not install model runtimes; the
+source archive also includes `scripts/clean_room_test.py`. Candidate archives can
+have different timestamps from the eventual final assets. Their checksums are
+local verification evidence, not proof of publication.
+
+### 0.5.0 verification results
+
+Verified on **2026-12-16**, with Python 3.13.7. Full suite:
+**1,542 passed / 15 skipped, 93.75% coverage**. Black (231 files), Ruff, mypy
+(100 files including examples/scripts), all seven registry documents and merged
+implementation CI pass. Three opt-in actual-weight RemoteCLIP cases also pass
+separately: projected image/text vectors agree with independent OpenCLIP calls
+within the documented tolerances, classification probability error is zero,
+and eager/streaming batch geometry and feature-space identities agree.
+
+The wheel built from the source archive reports 0.5.0, Python >=3.13.7,
+Apache-2.0 and the project URLs. Independent inspection confirms every runtime
+resource matches source, including registry/schema, sample/notice, starter
+profile and vendored licenses/provenance. The source contains guides, examples,
+profiles and the clean-room script; neither artifact contains secrets, caches
+or model weights. Only the version changes in runtime source relative to merged
+main; dependency pins and checkpoints are unchanged.
+
+Fresh external base wheel and source installations pass dependency checks,
+runtime/distribution version and site-packages origin checks, lazy imports and
+the archive's installed clean-room workflows. Optional model/server libraries
+and development tools are absent. A separate installed HTTP COG fixture verifies
+bit-identical local/eager/disk reference embeddings (9×512), classification
+GeoJSON and segmentation mask/grid/nodata parity. Classification/segmentation
+use deterministic fixture backends with real curated contracts, readers,
+preparation and writers. Six distinct request paths produce 16 ranged GETs;
+this is routing/output coverage, not model-quality or memory/bandwidth evidence.
+
+Both documented candidate starter paths pass in fresh uv and Python-created
+pip environments outside the checkout. All 50 selected CPU-profile pins match;
+imports resolve to site-packages and developer/server/Prithvi packages are absent.
+Dependency checks and doctor pass. Real RN50 image embeddings are 4×1024 and
+the documented text embedding is 1×1024, finite float32 with unit norms and
+matching feature-space metadata. Eager/disk image embeddings are bit-identical.
+Both demos reproduce the complete feature scores/geometry and embedded preview
+PNG bytes of a freshly installed published 0.4.0 baseline. Verified cached RN50
+weights are reused; some pinned runtime dependencies needed network downloads.
+These are execution/parity checks, not cold-install benchmarks or GPU claims.
+
+All three real-world example entry points pass with actual CPU weights, two
+Torch threads and new output directories:
+
+| Example | Elapsed | Independently checked result |
+|---|---:|---|
+| Clay v1.5 similarity | 124.04 s | 16×1024 float32 vectors; recomputed cosine ranking 5/2/4/9/8 and WGS84 footprints. |
+| RemoteCLIP classification | 96.26 s | 16 four-prompt normalized score vectors and matching unique chip geometry. |
+| Prithvi burn scar | 8.11 s | 512×512 grid/mask/nodata; 208,989 burned of 262,144 valid pixels. |
+
+Image examples include fresh public STAC/COG reads. Clay and RemoteCLIP reuse
+verified cached weights; the 1.30 GB BurnScars checkpoint was downloaded and
+verified separately, outside the inference timings. An isolated Clay home uses
+the existing verified weight bytes with current bundled registry/manifest
+metadata; the user's older model home is untouched. Preview PNGs are visually
+inspected, with embedded imagery, labels and footprints checked independently.
+Prior complete standalone example arrays were unavailable; rank/count agreement
+does not imply byte parity with those missing outputs.
+
+The four-case labeled evaluation passes offline using verified retained data.
+All prediction TIFFs are byte-identical to the retained baseline; independently
+recomputed counts/metrics give IoU **0.7459745 validation / 0.8400137 test** with
+prediction coverage 1.0. This remains a small fixed burn-scar evaluation rather
+than a claim about other scenes, retrieval quality or model families.
+
+## Published 0.4.0
+
 [Whirld 0.4.0](https://github.com/cercanasystems/whirld/releases/tag/v0.4.0)
 was published on **2026-11-30 at 10:58:23 UTC**, after manual merge of PR #34 and
 explicit publication approval. Its annotated `v0.4.0` tag resolves to approved
