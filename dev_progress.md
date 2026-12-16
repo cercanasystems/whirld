@@ -52,7 +52,11 @@ the older user cache untouched. These checks establish execution/parity for the
 recorded cases, not broad retrieval quality, cold setup or GPU performance.
 Candidate source/wheel and SHA256SUMS are sealed locally. Independent final diff/
 artifact review approves preparation; refreshed final base/source installs pass
-again. Commit, matching upstream and the manual-review preparation PR follow.
+again. Committed preparation as `d33132b`, pushed matching upstream
+`origin/release/0.5.0` and opened
+[PR #37](https://github.com/cercanasystems/whirld/pull/37). Hosted PR checks are
+tracked on GitHub; the user manually reviews/merges before separately approving
+publication.
 
 Stop at the preparation PR for the user's manual merge. Publication requires
 separate approval afterward; no release tag, GitHub/PyPI upload or automatic
