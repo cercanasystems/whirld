@@ -1,3 +1,39 @@
+## Release 0.5.0 publication — 2026-12-16
+
+Approved preparation PR #37 is manually merged at `da59e7d`; its tree matches
+tested head `1565c13` exactly. Final build lives in a clean detached worktree;
+these records use `docs/0.5.0-publication`. The user explicitly approved GitHub
+publication after review of the final files and successful merged-main CI.
+
+- [x] ~~Verify merged CI and clean approved source; build final source then wheel
+      and checksums, inspect artifacts and verify installed execution/origins.~~
+- [x] ~~Present the concrete ready release and wait for explicit publication approval.~~
+- [x] ~~After approval only: tag the approved merge, publish GitHub assets, download/
+      verify them and update public installation/status docs on this docs branch.~~
+- [ ] Commit/push publication documentation and open a PR for manual merge.
+
+### Review
+
+GitHub tag/release publication is approved. PyPI publication, automatic PR merge
+and blog changes remain outside this task.
+
+Merged-main CI is green (run 49765940165). Final artifacts match the approved
+merge, independent audit passes, and final base/source/starter installed checks
+pass. RN50 vectors, demo features and preview bytes equal the tested candidate.
+Published [Whirld 0.5.0](https://github.com/cercanasystems/whirld/releases/tag/v0.5.0)
+at 2026-12-16T09:45:04Z. Annotated tag `fb37db34f6d49cebf64b2832f06bb3b406391c27`
+peels to approved `da59e7d`. Independent public downloads of all three assets
+match the sealed files byte for byte and SHA256SUMS passes. Final hashes and
+scope are recorded in the release guide.
+
+Fresh exact public-wheel uv/pip installs verify all 50 CPU pins, site-packages
+origins and all 112 package members against the wheel. Dependency/doctor pass;
+actual RN50 demo scores/geometry/preview and text vectors equal the final
+baseline. Cached weights are reused without download. Public install/status,
+feature/model and verification docs are current; 60 relative file links and 31
+shell blocks validate. Publication docs PR remains to open; no PyPI or blog
+publication or automatic PR merge occurred.
+
 ## Release 0.5.0 preparation — 2026-12-16
 
 Branch: `release/0.5.0`, from merged main `8469bd6` after PR #36. Prepare the
@@ -21,8 +57,9 @@ requires separate approval after the preparation PR is manually merged.
 
 ### Review
 
-PR #36 is merged at `8469bd67728bbdb16c4575f521f2e0337f6cf867`; 0.4.0 is the
-latest published release. New public operations justify a minor 0.5.0 milestone.
+PR #36 is merged at `8469bd67728bbdb16c4575f521f2e0337f6cf867`; 0.4.0 was the
+latest published release during preparation. New public operations justified a
+minor 0.5.0 milestone.
 Read AGENTS.md/lessons and assigned dedicated compliance review before edits.
 No blog or WordPress changes are part of this release preparation.
 

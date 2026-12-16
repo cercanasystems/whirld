@@ -6,6 +6,50 @@ remains.
 
 ---
 
+## 2026-12-16 — Release 0.5.0 publication
+
+PR #37 is manually merged at `da59e7dd828f784103e40507d391032eea7ed940`.
+The approved merge tree equals tested head `1565c13` exactly. Created a clean
+detached final-build worktree and separate `docs/0.5.0-publication` records
+worktree, preserving the user's root checkout. The user explicitly approved
+GitHub publication after the concrete final artifacts and release notes were ready.
+
+Built final source then wheel from the exact approved merge. Independent audit
+confirms metadata, licenses/resources/exclusions and approved-source bytes; every
+uncompressed wheel member also equals the tested candidate. Final wheel SHA-256:
+`508d18bab1fd11adb22571442bb9ebf3b57bdee03d71f00fcc5d566a31a0cf34`;
+source SHA-256:
+`cbdd648a052b6922b6f9e5182c8d80ec3a6f9998cd5f6047a2b7f5f8b7b781e2`.
+Prepared SHA256SUMS and concrete GitHub release notes; sealed all three assets
+read-only locally. Published
+[Whirld 0.5.0](https://github.com/cercanasystems/whirld/releases/tag/v0.5.0)
+at 2026-12-16T09:45:04Z. Annotated tag object
+`fb37db34f6d49cebf64b2832f06bb3b406391c27` peels to the approved merge. All
+three independently downloaded public assets match the sealed files byte for
+byte and public SHA256SUMS verifies.
+
+Fresh final base wheel/source installs pass version/origin/lazy-import,
+dependency and clean-room checks. Final starter doctor/demo/text commands pass;
+scores, geometry, text-vector bytes and preview PNG bytes match the tested
+candidate. Verified cached weights are reused. Merged-main CI passes all jobs
+(run 49765940165).
+
+Fresh public-wheel uv and Python-created pip quickstarts pass on Python 3.13.7:
+all 50 selected pins match; imports resolve to isolated site-packages and no
+development/server/Prithvi packages are present. All 112 installed package members
+match the public wheel bytes; pip records the sealed archive hash, and uv's public
+origin is backed by independent byte comparison. Dependencies and all doctor
+checks pass. Both real RN50 demos reproduce the final baseline's complete scores,
+geometry, sample TIFF and preview PNG bytes. Water text embeddings are identical
+unit-normalized float32 1×1024 arrays, with metadata equal apart from timestamp.
+Internal demo times are 2.38 s (uv) / 2.33 s (pip) with cached weights/dependencies,
+not cold-install, accuracy or GPU claims. No model weights were downloaded.
+
+Updated README/public quickstarts, model/embedding guides, changelog, release
+evidence and TODO on `docs/0.5.0-publication`. Independent live-release/docs review
+passes; 60 relative file links and 31 shell blocks validate. Commit/push/manual-
+review documentation PR follow. No PyPI upload, blog change or automatic PR merge.
+
 ## 2026-12-16 — Release 0.5.0 preparation
 
 Created `release/0.5.0` from manually merged PR #36 at main `8469bd6` and

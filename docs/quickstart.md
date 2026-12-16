@@ -1,6 +1,6 @@
 # Your first real Whirld result
 
-This guide installs the published **0.4.0 GitHub release wheel** and pinned CPU
+This guide installs the published **0.5.0 GitHub release wheel** and pinned CPU
 starter profile without Git, a checkout or developer dependencies. The release
 assets and checksums are verified in the [release guide](releases.md). PyPI
 publication is separate; the installer names the GitHub wheel explicitly.
@@ -15,8 +15,8 @@ the `.venv` interpreter explicitly.
 ```bash
 uv venv --python 3.13.7 .venv
 uv pip install --python .venv/bin/python --torch-backend cpu \
-  -r https://raw.githubusercontent.com/cercanasystems/whirld/99a500df11e94e919dbe2c35bf61bb9c92c1bcb1/requirements-quickstart.txt \
-  'whirld[remoteclip] @ https://github.com/cercanasystems/whirld/releases/download/v0.4.0/whirld-0.4.0-py3-none-any.whl'
+  -r https://raw.githubusercontent.com/cercanasystems/whirld/da59e7dd828f784103e40507d391032eea7ed940/requirements-quickstart.txt \
+  'whirld[remoteclip] @ https://github.com/cercanasystems/whirld/releases/download/v0.5.0/whirld-0.5.0-py3-none-any.whl'
 .venv/bin/whirld doctor
 .venv/bin/whirld demo --output quickstart-results
 ```
@@ -42,8 +42,8 @@ official CPU wheel index; Whirld itself comes from the versioned GitHub release 
 python3.13 -m venv .venv
 .venv/bin/python -m pip install \
   --extra-index-url https://download.pytorch.org/whl/cpu \
-  -r https://raw.githubusercontent.com/cercanasystems/whirld/99a500df11e94e919dbe2c35bf61bb9c92c1bcb1/requirements-quickstart.txt \
-  'whirld[remoteclip] @ https://github.com/cercanasystems/whirld/releases/download/v0.4.0/whirld-0.4.0-py3-none-any.whl'
+  -r https://raw.githubusercontent.com/cercanasystems/whirld/da59e7dd828f784103e40507d391032eea7ed940/requirements-quickstart.txt \
+  'whirld[remoteclip] @ https://github.com/cercanasystems/whirld/releases/download/v0.5.0/whirld-0.5.0-py3-none-any.whl'
 .venv/bin/whirld doctor
 .venv/bin/whirld demo --output quickstart-results
 ```
@@ -85,7 +85,7 @@ installed models remain. Use a different `--output` directory to repeat.
 
 | Observation | Next step |
 |---|---|
-| `doctor` or `demo` is unknown | Install 0.4.0; 0.3.0 predates these commands. Check `.venv/bin/whirld --help`. |
+| `doctor` or `demo` is unknown | Install 0.5.0; 0.3.0 predates these commands. Check `.venv/bin/whirld --help`. |
 | Runtime is missing or an import is broken | Run `doctor`; its command targets the active interpreter, package source and pinned constraints. Broken imports use an explicit reinstall. |
 | `libexpat.so.1` is missing in a minimal Linux image | Install the distribution's Expat runtime (`libexpat1` on Debian/Ubuntu), then rerun doctor. Reinstalling the Python package alone cannot supply it. |
 | Model weights are absent | Run the demo; it displays the size and downloads the curated weights. |
@@ -128,11 +128,14 @@ governs the imagery; the application/model Apache licenses are separate.
 Remote source or GDAL changes may produce different bytes; distributed sample
 identity is always checked against its committed manifest.
 
-## 0.4.0 release and candidate verification
+## 0.5.0 release verification
 
 Published-asset checks and historical candidate/model checks are recorded in the
-[release guide](releases.md). The historical measurements
-below describe the earlier onboarding implementation, not new 0.4.0 timings.
+[release guide](releases.md). Fresh public-wheel uv/pip installations on Python
+3.13.7 reproduce all 50 selected CPU pins, pass doctor and dependency checks, and
+match the final baseline's real RN50 demo and text embeddings. Verified cached
+weights are reused; this is not a cold-install benchmark. The dated measurements
+below describe the earlier onboarding implementation; they are not new 0.5.0 timings.
 
 ## Recorded onboarding verification — 2026-11-24
 

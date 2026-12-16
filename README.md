@@ -6,14 +6,13 @@ Whirld handles band selection, resampling, normalization and image chips for
 embedding, text-prompt classification and segmentation. Start with a real model
 and a small included Sentinel-2 image; open the result in your browser or GIS.
 
-**0.5.0 candidate:** reusable RemoteCLIP image/text embeddings are merged and
-being prepared for release. See the [candidate guide](docs/releases.md#050-candidate-verification)
-and [embedding workflow](docs/remoteclip-embeddings.md). The published quickstart
-below installs 0.4.0; it does not include the new embedding operations.
+Whirld 0.5.0 adds reusable RemoteCLIP image/text embeddings. Save image vectors
+once, then compare them with descriptions or other image chips. See the
+[embedding workflow](docs/remoteclip-embeddings.md) and [release guide](docs/releases.md).
 
-## Quickstart — 0.4.0
+## Quickstart — 0.5.0
 
-[Whirld 0.4.0](https://github.com/cercanasystems/whirld/releases/tag/v0.4.0)
+[Whirld 0.5.0](https://github.com/cercanasystems/whirld/releases/tag/v0.5.0)
 is published. Install its wheel and pinned CPU starter profile below without
 Git, a repository checkout or development tools. PyPI publication is separate.
 
@@ -24,8 +23,8 @@ if needed. The starter profile installs the RemoteCLIP runtime with CPU PyTorch.
 ```bash
 uv venv --python 3.13.7 .venv
 uv pip install --python .venv/bin/python --torch-backend cpu \
-  -r https://raw.githubusercontent.com/cercanasystems/whirld/99a500df11e94e919dbe2c35bf61bb9c92c1bcb1/requirements-quickstart.txt \
-  'whirld[remoteclip] @ https://github.com/cercanasystems/whirld/releases/download/v0.4.0/whirld-0.4.0-py3-none-any.whl'
+  -r https://raw.githubusercontent.com/cercanasystems/whirld/da59e7dd828f784103e40507d391032eea7ed940/requirements-quickstart.txt \
+  'whirld[remoteclip] @ https://github.com/cercanasystems/whirld/releases/download/v0.5.0/whirld-0.5.0-py3-none-any.whl'
 .venv/bin/whirld doctor
 .venv/bin/whirld demo --output quickstart-results
 ```
@@ -56,13 +55,18 @@ and burn-scar mapping after the first result.
 
 ---
 
-## Status: 0.4.0 published
+## Status: 0.5.0 published
 
-Whirld 0.4.0 groups [local GeoTIFF streaming](docs/local-streaming.md) for all
-three workflows, a [labeled burn-scar evaluation](docs/evaluation.md), installed
-diagnostics/demo and consistent provider contracts. See the
+Whirld 0.5.0 adds reusable RemoteCLIP image/text vectors through Python, CLI and
+REST, with checkpoint/preprocessing identity and per-call batching. Existing
+classification probabilities and model/checkpoint identities remain unchanged.
+See the [embedding guide](docs/remoteclip-embeddings.md),
 [release notes](CHANGELOG.md) and [release guide](docs/releases.md). Published
-wheel/source assets and checksums were independently downloaded and verified against approved merge `99a500d`.
+wheel/source assets and checksums are verified against approved merge `da59e7d`.
+
+It retains [local GeoTIFF streaming](docs/local-streaming.md), the
+[labeled burn-scar evaluation](docs/evaluation.md), installed diagnostics/demo and
+consistent provider contracts introduced in 0.4.0.
 
 It retains Prithvi flood support, bounded-memory segmentation and RemoteCLIP
 RN50/ViT-L/14 variants introduced in 0.3.0. See
@@ -102,7 +106,8 @@ download + sha256-verify genuine checkpoints and run the real networks.
 - **CLI** (`doctor`, `demo`, `pull`, `list`, `info`, `embed`, `embed-text`, `classify`, `segment`, `serve`, `rm`),
   **public Python API**, structured logging, and a local `usage.jsonl` record.
 - **REST API** (`whirld serve`): `GET /health`, `GET /models`, `POST /embed`
-  (multipart upload → `.npz` bundle with metadata, raw `.npy`, or JSON), `POST /classify`
+  (multipart upload → `.npz` bundle with metadata, raw `.npy`, or JSON),
+  `POST /embed/text` (JSON text requests → embeddings), `POST /classify`
   (multipart upload + `query` → GeoJSON), and `POST /segment` (→ `image/tiff` mask),
   with models warm-loaded and kept resident.
 - **Real model weights**: `clay-v1.5` (1024-dim embeddings, `hf` extra), `remoteclip`
@@ -117,25 +122,25 @@ download + sha256-verify genuine checkpoints and run the real networks.
 
 ### Models
 
-| Model | Paradigm | Backend | Network | Output |
+| Model | Operations | Backend | Network | Output |
 |---|---|---|---|---|
 | `clay-v1.5` | embeddings | **real Clay encoder** (torch) | 5.16 GB | 1024-dim `.npy` |
-| `remoteclip` | classification | **real RemoteCLIP** (open_clip) | 605 MB | GeoJSON scores |
+| `remoteclip` | classification; image/text embeddings | **real RemoteCLIP** (open_clip) | 605 MB | GeoJSON scores; 512-dim vectors |
 | `prithvi-burn-scar` | segmentation | **real Prithvi** (TerraTorch) | 1.30 GB | mask GeoTIFF |
 | `prithvi-flood` | segmentation | **real Prithvi TL** (TerraTorch) | 1.28 GB | mask GeoTIFF |
-| `remoteclip-rn50` | classification | **real RemoteCLIP RN50** | 408 MB | GeoJSON scores |
-| `remoteclip-vit-l14` | classification | **real RemoteCLIP ViT-L/14** | 1.71 GB | GeoJSON scores |
+| `remoteclip-rn50` | classification; image/text embeddings | **real RemoteCLIP RN50** | 408 MB | GeoJSON scores; 1024-dim vectors |
+| `remoteclip-vit-l14` | classification; image/text embeddings | **real RemoteCLIP ViT-L/14** | 1.71 GB | GeoJSON scores; 768-dim vectors |
 | `clay-v1` | embeddings | deterministic reference (numpy) | none | 512-dim `.npy` |
 
 All sit behind the same `ModelBackend` interface, so the translation pipeline,
 CLI, REST API, and output code are identical regardless of which one runs. The
 offline `clay-v1` reference is kept for no-network / fast-test / no-GPU use.
 
-**0.5.0 addition (pending publication):** the three RemoteCLIP models expose reusable image
+**RemoteCLIP embeddings:** the three RemoteCLIP models expose reusable image
 and text embeddings through `embed`, `embed --stream` and `embed-text`. See the
 [embedding guide](docs/remoteclip-embeddings.md) for dimensions, CLI/Python/REST
-usage and checkpoint compatibility. Use the release-candidate checkout or wheel;
-the published 0.4.0 wheel retains the operations described in its release notes.
+usage and checkpoint compatibility. These operations are included in the
+published 0.5.0 wheel.
 
 **Fidelity caveats (documented, not silently shipped):**
 - `clay-v1.5`: fully metadata-conditioned — per-chip `lat/lon` (reprojected from the
@@ -169,22 +174,22 @@ quantized variants.
 
 ---
 
-## Install 0.4.0 from downloaded assets
+## Install 0.5.0 from downloaded assets
 
 Download the wheel, source archive and `SHA256SUMS` from the
-[0.4.0 release](https://github.com/cercanasystems/whirld/releases/tag/v0.4.0).
+[0.5.0 release](https://github.com/cercanasystems/whirld/releases/tag/v0.5.0).
 Verify checksums before installing; see the [release guide](docs/releases.md).
 With Python 3.13.7 and the downloaded wheel in the current directory:
 
 ```bash
 python3.13 -m venv .venv
-.venv/bin/python -m pip install ./whirld-0.4.0-py3-none-any.whl
+.venv/bin/python -m pip install ./whirld-0.5.0-py3-none-any.whl
 .venv/bin/whirld --help
 .venv/bin/whirld pull clay-v1
 ```
 
 Install optional model/server runtimes from the wheel, for example
-`.venv/bin/python -m pip install './whirld-0.4.0-py3-none-any.whl[remoteclip]'`.
+`.venv/bin/python -m pip install './whirld-0.5.0-py3-none-any.whl[remoteclip]'`.
 Other extras are `hf`, `prithvi` and `serve`; model weights download separately.
 For the RN50 doctor/demo starter, use the pinned CPU profile in the quickstart
 above. The larger source examples use the pinned development

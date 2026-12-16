@@ -1,12 +1,81 @@
 # Releases
 
+## Published 0.5.0
+
+[Whirld 0.5.0](https://github.com/cercanasystems/whirld/releases/tag/v0.5.0)
+was published on **2026-12-16 at 09:45:04 UTC**, after manual merge of PR #37
+and explicit publication approval. The annotated tag object
+`fb37db34f6d49cebf64b2832f06bb3b406391c27` peels to approved merge
+`da59e7dd828f784103e40507d391032eea7ed940`. Merged-main CI is green, and that
+merge's tree equals the tested preparation PR head. PyPI publication is separate.
+
+This release adds reusable RemoteCLIP image/text embeddings while preserving
+classification probabilities, existing checkpoints and dependency pins. See the
+[changelog](../CHANGELOG.md) and [embedding guide](remoteclip-embeddings.md).
+
+### Published 0.5.0 asset verification
+
+All three public downloads, including `SHA256SUMS`, independently match the
+sealed final artifacts byte for byte. Public checksum verification passes:
+
+| Asset | SHA-256 |
+|---|---|
+| `whirld-0.5.0-py3-none-any.whl` | `508d18bab1fd11adb22571442bb9ebf3b57bdee03d71f00fcc5d566a31a0cf34` |
+| `whirld-0.5.0.tar.gz` | `cbdd648a052b6922b6f9e5182c8d80ec3a6f9998cd5f6047a2b7f5f8b7b781e2` |
+
+Final artifacts were built source first, then wheel from that archive, in a clean
+detached worktree of the exact approved merge. Metadata, licenses/notices,
+registry/schema, sample/profile and runtime resources match approved source;
+secrets, caches and model weights are excluded. Every wheel member also equals
+the tested candidate's uncompressed bytes. Fresh final wheel/source base installs
+pass dependency/version/origin/lazy-import and archive clean-room checks. The
+final pinned starter's doctor/demo/text commands pass; scores/geometry, text
+vectors and preview PNG bytes match the tested candidate.
+
+Both advertised public-wheel uv and Python-created pip quickstarts also pass in
+fresh external Python 3.13.7 environments. Runtime/distribution versions are
+0.5.0, imports resolve to site-packages, all 50 selected CPU pins match and
+development/server/Prithvi packages are absent. Both dependency checks and all
+doctor checks pass, with zero model-weight download required for the verified
+cached RN50. All 112 installed package members match the downloaded wheel bytes;
+pip's recorded archive hash matches the sealed wheel, while uv's URL-only origin
+is backed by the independent installed-byte comparison.
+
+Both public installations reproduce the final baseline's complete four-feature
+scores/geometry, sample TIFF and preview PNG. The water text embedding is a
+unit-normalized float32 1×1024 vector, bit-identical to the final baseline, with
+matching metadata except timestamp. Internal demo times are 2.38 s (uv) and
+2.33 s (pip), with dependency/model caches; these are execution/parity checks,
+not cold-install, accuracy or GPU-performance measurements.
+
+### Install 0.5.0 from release assets
+
+Download wheel, source distribution and checksums from the
+[0.5.0 release](https://github.com/cercanasystems/whirld/releases/tag/v0.5.0)
+into one directory. Verify checksums before installation:
+
+```bash
+shasum -a 256 -c SHA256SUMS  # Linux: sha256sum -c SHA256SUMS
+python3.13 -m venv .venv
+.venv/bin/python -m pip install ./whirld-0.5.0-py3-none-any.whl
+.venv/bin/python -m pip check
+.venv/bin/python -c "import whirld; print(whirld.__version__)"
+```
+
+The source archive `whirld-0.5.0.tar.gz` is also installable. For actual model
+execution, follow the published-wheel [quickstart](quickstart.md) and its pinned
+CPU profile; the base package does not install model runtimes or weights.
+Release builds can be reproduced from approved merge `da59e7d` using the source-
+then-wheel commands below. Never replace published versioned assets with a
+rebuild; final checksums identify the approved files.
+
 ## 0.5.0 candidate verification
 
-**Pending publication.** This candidate adds reusable RemoteCLIP image/text
-embeddings from merged PR #36 (`8469bd6`). Version 0.4.0 remains the latest
-published GitHub release; the existing public quickstart remains valid for that
-release. No 0.5.0 tag, GitHub assets or PyPI upload is created by preparation.
-The author manually merges the preparation PR and separately approves publication.
+**Historical preparation record.** The candidate added reusable RemoteCLIP
+image/text embeddings from merged PR #36 (`8469bd6`). During preparation, 0.4.0
+was the latest published release and its public quickstart was retained. That
+stage created no release tag or assets. The author subsequently manually merged
+PR #37 and explicitly approved the publication recorded above.
 
 RN50, ViT-B/32 and ViT-L/14 share their existing classification checkpoints with
 the new operations. Outputs are projected, L2-normalized float32 vectors with
@@ -355,7 +424,7 @@ starter wheel check above. Model weights download separately.
 ## Procedure for future releases
 
 Each subsequent release requires manual PR merge and separate publication
-approval; approval for 0.4.0 does not authorize another version.
+approval; approval for 0.5.0 does not authorize another version.
 
 1. Start from reviewed main on a release preparation branch. Confirm CI on the
    merged implementation, then update the version, changelog, README, TODO and
@@ -403,6 +472,6 @@ accounts or Trusted Publishing only with separate authorization. Model/data
 licenses remain distinct from the application license. Never upload a different
 payload under an already published version.
 
-Compatible fixes to 0.4.0 use 0.4.x; later feature milestones use a new minor
+Compatible fixes to 0.5.0 use 0.5.x; later feature milestones use a new minor
 version. Changes during 0.x must be explained in release notes. Version 1.0 will
 require an explicit public API and output-format stability commitment.
