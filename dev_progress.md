@@ -47,8 +47,11 @@ not cold-install, accuracy or GPU claims. No model weights were downloaded.
 
 Updated README/public quickstarts, model/embedding guides, changelog, release
 evidence and TODO on `docs/0.5.0-publication`. Independent live-release/docs review
-passes; 60 relative file links and 31 shell blocks validate. Commit/push/manual-
-review documentation PR follow. No PyPI upload, blog change or automatic PR merge.
+passes; 60 relative file links and 31 shell blocks validate. Committed publication
+documentation as `bcb1e86`, pushed matching upstream
+`origin/docs/0.5.0-publication` and opened
+[PR #38](https://github.com/cercanasystems/whirld/pull/38), awaiting the user's
+manual merge. No PyPI upload, blog change or automatic PR merge occurred.
 
 ## 2026-12-16 — Release 0.5.0 preparation
 

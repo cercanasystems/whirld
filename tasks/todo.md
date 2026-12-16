@@ -10,7 +10,7 @@ publication after review of the final files and successful merged-main CI.
 - [x] ~~Present the concrete ready release and wait for explicit publication approval.~~
 - [x] ~~After approval only: tag the approved merge, publish GitHub assets, download/
       verify them and update public installation/status docs on this docs branch.~~
-- [ ] Commit/push publication documentation and open a PR for manual merge.
+- [x] ~~Commit/push publication documentation and open a PR for manual merge.~~
 
 ### Review
 
@@ -31,8 +31,10 @@ origins and all 112 package members against the wheel. Dependency/doctor pass;
 actual RN50 demo scores/geometry/preview and text vectors equal the final
 baseline. Cached weights are reused without download. Public install/status,
 feature/model and verification docs are current; 60 relative file links and 31
-shell blocks validate. Publication docs PR remains to open; no PyPI or blog
-publication or automatic PR merge occurred.
+shell blocks validate. Committed documentation as `bcb1e86`, pushed matching
+upstream `origin/docs/0.5.0-publication` and opened
+[PR #38](https://github.com/cercanasystems/whirld/pull/38), awaiting manual merge.
+No PyPI or blog publication or automatic PR merge occurred.
 
 ## Release 0.5.0 preparation — 2026-12-16
 
