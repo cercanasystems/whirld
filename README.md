@@ -6,6 +6,11 @@ Whirld handles band selection, resampling, normalization and image chips for
 embedding, text-prompt classification and segmentation. Start with a real model
 and a small included Sentinel-2 image; open the result in your browser or GIS.
 
+**0.5.0 candidate:** reusable RemoteCLIP image/text embeddings are merged and
+being prepared for release. See the [candidate guide](docs/releases.md#050-candidate-verification)
+and [embedding workflow](docs/remoteclip-embeddings.md). The published quickstart
+below installs 0.4.0; it does not include the new embedding operations.
+
 ## Quickstart — 0.4.0
 
 [Whirld 0.4.0](https://github.com/cercanasystems/whirld/releases/tag/v0.4.0)
@@ -126,10 +131,10 @@ All sit behind the same `ModelBackend` interface, so the translation pipeline,
 CLI, REST API, and output code are identical regardless of which one runs. The
 offline `clay-v1` reference is kept for no-network / fast-test / no-GPU use.
 
-**Development addition:** the three RemoteCLIP models also expose reusable image
+**0.5.0 addition (pending publication):** the three RemoteCLIP models expose reusable image
 and text embeddings through `embed`, `embed --stream` and `embed-text`. See the
 [embedding guide](docs/remoteclip-embeddings.md) for dimensions, CLI/Python/REST
-usage and checkpoint compatibility. This requires the feature source checkout;
+usage and checkpoint compatibility. Use the release-candidate checkout or wheel;
 the published 0.4.0 wheel retains the operations described in its release notes.
 
 **Fidelity caveats (documented, not silently shipped):**

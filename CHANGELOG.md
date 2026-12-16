@@ -1,5 +1,46 @@
 # Changelog
 
+## 0.5.0 — pending publication
+
+Adds reusable RemoteCLIP image and text embeddings from merged
+[PR #36](https://github.com/cercanasystems/whirld/pull/36). Release preparation
+does not publish a tag or assets; 0.4.0 remains the latest published release.
+
+### Included
+
+- Encode images with the existing `embed`, `embed_to_disk`, session, CLI and REST
+  surfaces for all three RemoteCLIP architectures. Encode text through
+  `whirld.embed_text`, `whirld embed-text` and JSON `POST /embed/text`.
+- Return projected, L2-normalized float32 vectors: RN50 1024 dimensions,
+  ViT-B/32 512 and ViT-L/14 768. Save feature-space identity with image/text
+  outputs so callers can check checkpoint and preprocessing compatibility.
+- Preserve supplied text order and duplicates, support per-call batching, and
+  keep text contents out of usage logs. Text metadata has no geographic chips.
+- Reject unsupported operations consistently before expensive input/model work;
+  retain shared cached checkpoints and provider-owned output contracts.
+
+### Compatibility
+
+Existing classification probabilities, model identities, registry primary output
+metadata, dependency pins and checkpoint hashes are unchanged. Compare vectors
+only within the same checkpoint and preprocessing contract; equal widths do not
+make different model families interchangeable. Similarity scores are not
+probabilities or evidence of retrieval accuracy. Image streaming retains its
+existing grid and memory restrictions; REST image streaming remains deferred.
+
+Python support remains >=3.13.7. See the
+[embedding guide](docs/remoteclip-embeddings.md) and
+[candidate release checks](docs/releases.md#050-candidate-verification) for setup
+and verification evidence.
+
+Candidate verification: **1,542 passed / 15 skipped, 93.75% coverage**, with
+formatting/lint/types/registry checks passing. Fresh base wheel/source and uv/pip
+starter installs pass outside the checkout. Real three-architecture embedding
+comparisons, all three examples and the four-case labeled evaluation pass.
+The RN50 demo matches the published 0.4.0 baseline's scores, geometry and preview
+bytes; evaluation predictions match their retained baseline. See the release
+guide for scope, cache conditions and limits on parity/quality claims.
+
 ## 0.4.0 — 2026-11-30
 
 The release groups

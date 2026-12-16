@@ -1,9 +1,10 @@
 # RemoteCLIP model variants
 
-The development source additionally supports projected image/text embeddings for
+The 0.5.0 candidate additionally supports projected image/text embeddings for
 all three architectures, using the same installed checkpoints. See
 [RemoteCLIP embeddings](remoteclip-embeddings.md) for source installation, vector
-dimensions and interpretation. These additions are not in the 0.4.0 release wheel.
+dimensions and interpretation. Publication is pending; these additions are not
+in the published 0.4.0 release wheel.
 
 Whirld's existing `remoteclip` model remains the ViT-B/32 checkpoint. Two new
 registry entries expose the other published RemoteCLIP architectures through the

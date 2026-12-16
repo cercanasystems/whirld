@@ -1,3 +1,53 @@
+## Release 0.5.0 preparation — 2026-12-16
+
+Branch: `release/0.5.0`, from merged main `8469bd6` after PR #36. Prepare the
+RemoteCLIP image/text embedding milestone for manual PR review/merge. Preserve
+the published 0.4.0 installation path until new assets are published. Publication
+requires separate approval after the preparation PR is manually merged.
+
+- [x] ~~Set the single version source to 0.5.0; add pending changelog/release notes,
+      candidate install instructions and accurate feature/model documentation.
+      Retain dependency/model pins and historical publication evidence.~~
+- [x] ~~Verify actual examples, labeled evaluation, RN50 demo and all three
+      RemoteCLIP embedding checkpoints against retained outputs in fresh output
+      directories; record cache/input/provenance conditions and inspect previews.~~
+- [x] ~~Run Python 3.13.7 .venv full coverage, Black/Ruff/mypy and registry checks.
+      Build sdist then wheel, inspect metadata/resources/licenses/exclusions,
+      generate candidate checksums and verify fresh outside-checkout base/source
+      installs, clean-room workflows and uv/pip starter/demo/embedding paths.~~
+- [x] ~~Update progress/results and obtain independent release/compliance review.
+      Commit, push matching upstream and open a preparation PR; stop for manual
+      merge without creating a release tag or publishing GitHub/PyPI assets.~~
+
+### Review
+
+PR #36 is merged at `8469bd67728bbdb16c4575f521f2e0337f6cf867`; 0.4.0 is the
+latest published release. New public operations justify a minor 0.5.0 milestone.
+Read AGENTS.md/lessons and assigned dedicated compliance review before edits.
+No blog or WordPress changes are part of this release preparation.
+
+Full suite: **1542 passed / 15 skipped, 93.75% coverage**. Black (231 files),
+Ruff, mypy (100 files), seven-registry checks and merged-main CI pass. Independent candidate metadata,
+resources, license/provenance and exclusions review passes. Fresh base wheel and
+source installs pass dependency/version/origin/lazy-import/clean-room checks;
+installed HTTP COG eager/disk reference vectors and controlled classification/
+segmentation outputs agree. Fresh exact uv/Python-pip starter paths verify all
+50 CPU-profile pins, doctor, actual demo and RN50 image/text vectors. Image eager/
+disk error is zero; both demos' features/PNG bytes equal published 0.4.0.
+
+Actual Clay/classification/burn examples and all three RemoteCLIP checkpoint
+oracles pass; preview images are visually inspected. Labeled evaluation matches
+all four retained TIFFs/counts/metrics (IoU 0.7459745 validation / 0.8400137 test).
+Cache/new-download conditions and missing prior standalone-array parity limits
+are recorded in the release guide. Dependency/model pins and inference source
+remain unchanged; only runtime version changes. Independent final release review
+approves the diff and sealed candidate artifacts; refreshed wheel/source installs
+pass again after verification-document updates. Committed preparation as
+`d33132b`, pushed matching upstream `origin/release/0.5.0` and opened
+[PR #37](https://github.com/cercanasystems/whirld/pull/37). Hosted PR checks are
+tracked on GitHub. Stop for the user's manual merge, then separate publication
+approval. No tag, release publication or automatic merge occurred.
+
 ## Pass 21 — RemoteCLIP embeddings
 
 Branch: `feat/remoteclip-embeddings`, from merged main `3db7a31`. Re-read

@@ -6,6 +6,62 @@ remains.
 
 ---
 
+## 2026-12-16 — Release 0.5.0 preparation
+
+Created `release/0.5.0` from manually merged PR #36 at main `8469bd6` and
+re-read AGENTS.md/lessons. Merged-main CI is green. Version 0.5.0 is the next minor
+for reusable RemoteCLIP image/text embeddings. Dedicated compliance/package,
+actual-example and regression checks run independently; no blog/WordPress edits
+are part of release preparation.
+
+Updated the single version source, pending changelog/release notes and candidate
+uv/pip wheel instructions. Feature/model docs now describe the candidate rather
+than an unmerged feature branch. Existing public 0.4.0 wheel quickstart and dated
+publication evidence remain intact. No dependency/model pins or inference code
+changed. Full suite passes **1542 tests / 15 skipped, 93.75% coverage**; Black
+(231 files), Ruff, mypy (100 files including scripts/examples), seven registry
+documents and merged-main CI pass.
+
+Built source then wheel and independently inspected metadata, package/source
+contents, licenses/notices, sample/profile/registry resources and exclusions.
+Fresh outside-checkout base wheel/source installs pass version/origin, lazy
+imports, dependency integrity and the archive's clean-room workflows. Independent
+installed HTTP COG parity checks pass for actual reference embeddings and
+controlled classification/segmentation backends with real readers/preparation/
+writers. Both exact fresh uv and Python-created pip starter paths verify all
+50 selected CPU pins, installed origins, dependency integrity and doctor. Actual
+RN50 eager/disk image embeddings are identical (4×1024); the text command writes
+1×1024 compatible finite normalized values. Both real demos' complete feature
+scores/geometry and PNG bytes equal a fresh published 0.4.0 installation.
+
+All three RemoteCLIP actual-checkpoint oracles pass, with zero classification
+probability error. Real Clay/classification/burn examples pass in 124.04/96.26/
+8.11 seconds including fresh source reads where applicable. Clay yields 16×1024
+vectors with independently recomputed ranks 5/2/4/9/8; classification has 16 valid
+four-score features; burn has 208,989 burned / 262,144 valid pixels. Preview PNGs are
+visually inspected and embedded imagery/labels/footprints checked. Prior complete
+standalone example arrays were unavailable, so guide claims distinguish documented
+rank/count agreement from retained byte parity. The offline four-case labeled
+evaluation reproduces all prediction TIFF bytes/counts/metrics exactly, including
+IoU 0.7459745 validation / 0.8400137 test, coverage 1.0.
+
+Clay/RemoteCLIP weights are reused and rehashed; BurnScars required a separate
+verified 1.30 GB acquisition outside reported inference timing. An isolated Clay
+home uses current curated metadata and the same verified weight bytes, leaving
+the older user cache untouched. These checks establish execution/parity for the
+recorded cases, not broad retrieval quality, cold setup or GPU performance.
+Candidate source/wheel and SHA256SUMS are sealed locally. Independent final diff/
+artifact review approves preparation; refreshed final base/source installs pass
+again. Committed preparation as `d33132b`, pushed matching upstream
+`origin/release/0.5.0` and opened
+[PR #37](https://github.com/cercanasystems/whirld/pull/37). Hosted PR checks are
+tracked on GitHub; the user manually reviews/merges before separately approving
+publication.
+
+Stop at the preparation PR for the user's manual merge. Publication requires
+separate approval afterward; no release tag, GitHub/PyPI upload or automatic
+merge is authorized by preparation.
+
 ## 2026-12-14 — Pass 21: RemoteCLIP image and text embeddings
 
 Branch: `feat/remoteclip-embeddings`, from manually merged main `3db7a31`.
