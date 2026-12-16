@@ -1,10 +1,14 @@
 # Changelog
 
-## 0.5.0 — pending publication
+## 0.5.0 — 2026-12-16
 
 Adds reusable RemoteCLIP image and text embeddings from merged
-[PR #36](https://github.com/cercanasystems/whirld/pull/36). Release preparation
-does not publish a tag or assets; 0.4.0 remains the latest published release.
+[PR #36](https://github.com/cercanasystems/whirld/pull/36), prepared in manually
+merged [PR #37](https://github.com/cercanasystems/whirld/pull/37).
+[Whirld 0.5.0](https://github.com/cercanasystems/whirld/releases/tag/v0.5.0)
+was published on 2026-12-16 at 09:45:04 UTC from approved merge `da59e7d` after
+explicit publication approval. Wheel, source archive and SHA256SUMS are included;
+PyPI publication remains separate. See the release guide for final verification.
 
 ### Included
 

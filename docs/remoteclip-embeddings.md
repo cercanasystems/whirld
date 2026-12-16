@@ -1,8 +1,7 @@
 # Reusable RemoteCLIP image and text embeddings
 
-These operations are included in the **0.5.0 candidate**, pending publication.
-The published 0.4.0 wheel does not include them. Use the release-candidate checkout
-below or the [candidate wheel instructions](releases.md#050-candidate-verification).
+These operations are included in **Whirld 0.5.0**. Install the published wheel
+below or follow the [quickstart](quickstart.md).
 Existing `classify` behavior and model/checkpoint identities are preserved.
 
 The same RemoteCLIP checkpoint can encode image chips and text descriptions into
@@ -23,11 +22,13 @@ Embedding similarity itself is not a probability or a calibrated land-cover scor
 
 ## Install and acquire weights
 
-From a checkout of the 0.5.0 release candidate, with Python 3.13.7 and a `.venv`:
+Install Python 3.13.7 and the pinned CPU runtime in a new directory with uv:
 
 ```bash
+uv venv --python 3.13.7 .venv
 uv pip install --python .venv/bin/python --torch-backend cpu \
-  -r requirements-quickstart.txt -e '.[remoteclip]'
+  -r https://raw.githubusercontent.com/cercanasystems/whirld/da59e7dd828f784103e40507d391032eea7ed940/requirements-quickstart.txt \
+  'whirld[remoteclip] @ https://github.com/cercanasystems/whirld/releases/download/v0.5.0/whirld-0.5.0-py3-none-any.whl'
 .venv/bin/whirld pull remoteclip-rn50
 .venv/bin/whirld info remoteclip-rn50
 ```
