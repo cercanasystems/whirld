@@ -282,6 +282,29 @@ class ModelBackend(abc.ABC):
             self.name, "embed", supported_operations=self.supported_operations
         )
 
+    def embed_text(
+        self,
+        texts: list[str],
+        *,
+        options: InferenceOptions | None = None,
+    ) -> np.ndarray:
+        """Encode ordered text strings in a supported image/text feature space.
+
+        Args:
+            texts: Ordered prompts; concrete providers document token limits.
+            options: Per-call batching policy, without geographic metadata.
+
+        Returns:
+            Float32 array with one embedding per input string.
+
+        Raises:
+            UnsupportedOperationError: This provider cannot encode text; rejected
+                before input validation, imports or model acquisition.
+        """
+        raise UnsupportedOperationError(
+            self.name, "embed_text", supported_operations=self.supported_operations
+        )
+
     def segment(
         self,
         chips: np.ndarray,

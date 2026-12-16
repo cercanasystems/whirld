@@ -28,7 +28,12 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from .. import config
 from ..errors import ModelNotFoundError, RegistryError, WhirldError
 from ..logging_setup import get_logger
-from ..models.providers import Operation, ProviderCatalog, RemoteCLIPProvider
+from ..models.providers import (
+    Operation,
+    OperationOutput,
+    ProviderCatalog,
+    RemoteCLIPProvider,
+)
 
 if TYPE_CHECKING:
     from jsonschema import Draft7Validator
@@ -282,13 +287,46 @@ class ModelEntry(BaseModel):
         """Reject unsupported inference before acquiring weights or processing inputs.
 
         Args:
-            operation: Requested embed, classify or segment operation.
+            operation: Requested image/text embedding, classify or segment task.
 
         Raises:
             UnsupportedOperationError: The selected provider lacks this operation.
             WhirldError: A programmatically modified entry has an unknown backend.
         """
         ProviderCatalog.get(self.backend).require_operation(self.name, operation)
+
+    @property
+    def supported_operations(self) -> tuple[Operation, ...]:
+        """Return provider-owned capabilities without importing a model runtime.
+
+        Returns:
+            Supported operation names in the provider's stable display order.
+
+        Raises:
+            WhirldError: A programmatically modified entry has an unknown backend.
+        """
+        return ProviderCatalog.get(self.backend).operations
+
+    def output_for(self, operation: Operation) -> OperationOutput:
+        """Resolve a supported operation's typed output through its provider.
+
+        Args:
+            operation: Requested inference task, independent of primary category.
+
+        Returns:
+            Immutable output metadata without changing legacy registry data or
+            requiring a model installation, source read or optional runtime.
+
+        Raises:
+            UnsupportedOperationError: The provider cannot perform this operation.
+            WhirldError: The backend selector or resolved output is invalid.
+        """
+        try:
+            return ProviderCatalog.get(self.backend).output_for(self, operation)
+        except ValueError as exc:
+            raise RegistryError(
+                f"Invalid operation output for model '{self.name}': {exc}"
+            ) from exc
 
     @staticmethod
     def validate_remoteclip_architecture(value: str | None) -> str:

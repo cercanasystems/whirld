@@ -28,7 +28,7 @@ from ..errors import (
 )
 from ..logging_setup import configure_logging, get_logger
 from .inference import InferenceService
-from .routes import classify, embed, health, models, segment
+from .routes import classify, embed, embed_text, health, models, segment
 
 _log = get_logger("server.app")
 
@@ -104,6 +104,7 @@ def create_app(
     app.include_router(health.router)
     app.include_router(models.router)
     app.include_router(embed.router)
+    app.include_router(embed_text.router)
     app.include_router(segment.router)
     app.include_router(classify.router)
     return app

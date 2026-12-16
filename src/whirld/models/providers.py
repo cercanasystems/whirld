@@ -10,7 +10,7 @@ import math
 from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING, ClassVar, Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ..errors import SecurityError, UnsupportedOperationError, WhirldError
 
@@ -20,7 +20,38 @@ if TYPE_CHECKING:
     from ..core.registry import ModelEntry
     from .base import ModelBackend
 
-Operation = Literal["embed", "classify", "segment"]
+Operation = Literal["embed", "embed_text", "classify", "segment"]
+
+
+class OperationOutput(BaseModel):
+    """Immutable output contract for one operation on a checked model entry.
+
+    Attributes:
+        type: Semantic output kind, such as embeddings, scores or masks.
+        format: Default on-disk representation for the operation.
+        dtype: NumPy output dtype, when the operation returns an array.
+        embed_dim: Positive projected vector width for embedding operations.
+        classes: Number of segmentation classes, excluding the nodata label.
+        normalization: Unit-vector policy; ``None`` makes no norm guarantee.
+    """
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    type: str
+    format: str
+    dtype: str | None = None
+    embed_dim: int | None = Field(default=None, strict=True, gt=0)
+    classes: int | None = Field(default=None, strict=True, ge=1, le=255)
+    normalization: Literal["l2"] | None = None
+
+    @model_validator(mode="after")
+    def _embedding_contract(self) -> OperationOutput:
+        """Require vector width and keep normalization specific to embeddings."""
+        if self.type == "embedding" and self.embed_dim is None:
+            raise ValueError("Embedding output requires a positive embed_dim")
+        if self.normalization is not None and self.type != "embedding":
+            raise ValueError("Only embedding outputs can declare normalization")
+        return self
 
 
 class RuntimeDependency(BaseModel):
@@ -60,6 +91,30 @@ class ProviderDefinition(BaseModel, ABC):
             raise UnsupportedOperationError(
                 model_name, operation, supported_operations=self.operations
             )
+
+    def output_for(self, entry: ModelEntry, operation: Operation) -> OperationOutput:
+        """Resolve a supported operation's output without loading its runtime.
+
+        Args:
+            entry: Checked registry identity retaining its primary output metadata.
+            operation: Requested image, text, classification or mask operation.
+
+        Returns:
+            Immutable operation-specific output metadata. Single-operation
+            providers retain the legacy registry output contract.
+
+        Raises:
+            UnsupportedOperationError: The provider does not offer the operation.
+            ValueError: A programmatically modified entry has invalid metadata.
+        """
+        self.require_operation(entry.name, operation)
+        return OperationOutput(
+            type=entry.output.type,
+            format=entry.output.format,
+            dtype=entry.output.dtype or self.output_dtype,
+            embed_dim=entry.output.embed_dim,
+            classes=entry.output.classes,
+        )
 
     def validate_entry(self, entry: ModelEntry) -> None:
         """Validate shared source/output requirements then provider metadata.
@@ -209,7 +264,49 @@ class ClayProvider(ProviderDefinition):
 
 
 class RemoteCLIPProvider(ProviderDefinition):
-    """Local OpenCLIP architecture allowlist for prompt-relative classification."""
+    """Own trusted OpenCLIP architectures and image/text projection contracts."""
+
+    @classmethod
+    def embedding_dimension(cls, architecture: str | None) -> int:
+        """Return the learned projection width for a supported architecture.
+
+        Args:
+            architecture: Registry or direct-call OpenCLIP architecture selector.
+
+        Returns:
+            Shared image/text embedding dimension of the pinned architecture.
+
+        Raises:
+            SecurityError: The architecture is absent or outside the local allowlist.
+        """
+        checked = cls.validate_architecture(architecture)
+        return {"RN50": 1024, "ViT-B-32": 512, "ViT-L-14": 768}[checked]
+
+    def output_for(self, entry: ModelEntry, operation: Operation) -> OperationOutput:
+        """Resolve projected unit vectors while preserving primary score metadata.
+
+        Args:
+            entry: Existing RemoteCLIP registry entry; no alternate cache is needed.
+            operation: Image/text embedding or prompt-relative classification.
+
+        Returns:
+            Float32 L2-normalized vector metadata for embedding operations, or the
+            unchanged primary classification output for ``classify``.
+
+        Raises:
+            UnsupportedOperationError: The requested operation is unsupported.
+            SecurityError: An embedding request names an unsupported architecture.
+        """
+        self.require_operation(entry.name, operation)
+        if operation in {"embed", "embed_text"}:
+            return OperationOutput(
+                type="embedding",
+                format="npy",
+                dtype="float32",
+                embed_dim=self.embedding_dimension(entry.model_name),
+                normalization="l2",
+            )
+        return super().output_for(entry, operation)
 
     @staticmethod
     def validate_architecture(value: str | None) -> str:
@@ -330,7 +427,7 @@ class ProviderCatalog:
         ),
         RemoteCLIPProvider(
             id="remoteclip",
-            operations=("classify",),
+            operations=("classify", "embed", "embed_text"),
             optional_extra="remoteclip",
             dependencies=_COMMON
             + _TENSOR

@@ -94,7 +94,7 @@ download + sha256-verify genuine checkpoints and run the real networks.
   policy; see [Registry governance](#registry-governance-security--license)).
 - **`pull` contract**: resolve → acquire → **sha256 verify** → `manifest.json`,
   with the documented exit codes.
-- **CLI** (`doctor`, `demo`, `pull`, `list`, `info`, `embed`, `classify`, `segment`, `serve`, `rm`),
+- **CLI** (`doctor`, `demo`, `pull`, `list`, `info`, `embed`, `embed-text`, `classify`, `segment`, `serve`, `rm`),
   **public Python API**, structured logging, and a local `usage.jsonl` record.
 - **REST API** (`whirld serve`): `GET /health`, `GET /models`, `POST /embed`
   (multipart upload → `.npz` bundle with metadata, raw `.npy`, or JSON), `POST /classify`
@@ -125,6 +125,12 @@ download + sha256-verify genuine checkpoints and run the real networks.
 All sit behind the same `ModelBackend` interface, so the translation pipeline,
 CLI, REST API, and output code are identical regardless of which one runs. The
 offline `clay-v1` reference is kept for no-network / fast-test / no-GPU use.
+
+**Development addition:** the three RemoteCLIP models also expose reusable image
+and text embeddings through `embed`, `embed --stream` and `embed-text`. See the
+[embedding guide](docs/remoteclip-embeddings.md) for dimensions, CLI/Python/REST
+usage and checkpoint compatibility. This requires the feature source checkout;
+the published 0.4.0 wheel retains the operations described in its release notes.
 
 **Fidelity caveats (documented, not silently shipped):**
 - `clay-v1.5`: fully metadata-conditioned — per-chip `lat/lon` (reprojected from the

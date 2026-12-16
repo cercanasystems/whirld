@@ -1,4 +1,4 @@
-"""RemoteCLIP backend — zero-shot text-driven classification via open_clip.
+"""RemoteCLIP image/text embeddings and zero-shot classification via open_clip.
 
 RemoteCLIP supplies curated CLIP architectures fine-tuned for remote sensing.
 Given image chips and a free-text query, it scores how well each chip matches the query
@@ -32,12 +32,13 @@ if TYPE_CHECKING:
 
 from .. import config
 from ..core.fetch import Manifest
+from ..core.options import InferenceOptions
 from ..core.registry import ModelEntry
 from ..errors import BackendContractError, ModelNotInstalledError, WhirldError
 from ..logging_setup import get_logger
 from .base import BackendContract, InferenceContext, ModelBackend, detect_device
 from .checkpoints import CheckpointReader
-from .providers import ProviderCatalog
+from .providers import ProviderCatalog, RemoteCLIPProvider
 
 _log = get_logger("models.remoteclip")
 
@@ -82,7 +83,7 @@ def _import_open_clip() -> ModuleType:
 
 
 class RemoteCLIPBackend(ModelBackend):
-    """open_clip-backed RemoteCLIP classification backend.
+    """Own one RemoteCLIP checkpoint for classification and reusable embeddings.
 
     Args:
         name: Model identifier.
@@ -115,10 +116,12 @@ class RemoteCLIPBackend(ModelBackend):
         super().__init__(
             name=name, version=version, device=device, batch_size=batch_size
         )
-        self._contract = BackendContract.create(
-            self.name, channels=ProviderCatalog.get(self.provider_id).input_channels
-        )
         self.arch = ModelEntry.validate_remoteclip_architecture(arch)
+        self._contract = BackendContract.create(
+            self.name,
+            channels=ProviderCatalog.get(self.provider_id).input_channels,
+            embed_dim=RemoteCLIPProvider.embedding_dimension(self.arch),
+        )
         self._checkpoint = (
             CheckpointReader(ckpt_path, trusted=trusted_checkpoint)
             if ckpt_path is not None
@@ -214,12 +217,108 @@ class RemoteCLIPBackend(ModelBackend):
     def embed(
         self, chips: np.ndarray, context: InferenceContext | None = None
     ) -> np.ndarray:
-        """RemoteCLIP is a classification model; embedding is not supported.
+        """Return projected, L2-normalized image vectors in checkpoint feature space.
+
+        Args:
+            chips: Float32 NCHW RGB chips, prepared by the band contract.
+            context: Optional per-call batch policy; spatial fields are unused.
+
+        Returns:
+            Float32 unit vectors in input order, shape (count, architecture width).
+            An empty batch returns that shape without loading the model.
 
         Raises:
-            UnsupportedOperationError: Always; use ``classify`` instead.
+            BackendContractError: Chips or raw projected features violate their
+                declared shape, numeric type, finiteness or nonzero-norm contract.
+            WhirldError: The runtime or checkpoint cannot be loaded.
         """
-        return super().embed(chips, context)
+        self._contract.chips(chips)
+        dimension = RemoteCLIPProvider.embedding_dimension(self.arch)
+        output = np.empty((len(chips), dimension), dtype=np.float32)
+        if not len(chips):
+            return output
+
+        import torch  # noqa: PLC0415
+
+        model, _ = self._ensure_model()
+        with torch.no_grad():
+            for selection in self.batches(len(chips), context):
+                pixels = torch.from_numpy(np.ascontiguousarray(chips[selection])).to(
+                    self.device
+                )
+                output[selection] = self._normalized_features(
+                    model.encode_image(pixels), len(pixels), "image features"
+                )
+        return self._contract.embeddings(output, len(chips))
+
+    def embed_text(
+        self,
+        texts: list[str],
+        *,
+        options: InferenceOptions | None = None,
+    ) -> np.ndarray:
+        """Encode text in the same projected feature space as image embeddings.
+
+        Args:
+            texts: Ordered nonblank strings. OpenCLIP's tokenizer truncates to its
+                77-token context including start/end tokens, as in classification.
+                Strings are never filtered, reordered or added to usage logs.
+            options: Per-call batching policy; omitted values inherit defaults.
+
+        Returns:
+            Float32 L2-normalized vectors, including (0, width) without a model for
+            an empty list. Compare only vectors from the same checkpoint/contract.
+
+        Raises:
+            BackendContractError: Text/options or projected features are invalid.
+            WhirldError: Model, tokenizer or runtime initialization fails.
+        """
+        if not isinstance(texts, list) or any(
+            not isinstance(text, str) or not text.strip() for text in texts
+        ):
+            self._contract.fail("texts must be a list of nonblank strings.")
+        if options is not None and not isinstance(options, InferenceOptions):
+            self._contract.fail("text options must be InferenceOptions.")
+        dimension = RemoteCLIPProvider.embedding_dimension(self.arch)
+        output = np.empty((len(texts), dimension), dtype=np.float32)
+        if not texts:
+            return output
+
+        import torch  # noqa: PLC0415
+
+        model, tokenizer = self._ensure_model()
+        policy = options or self._default_options
+        with torch.no_grad():
+            for selection in policy.batches(len(texts), fallback=self._default_options):
+                prompts = texts[selection]
+                tokens = tokenizer(prompts).to(self.device)
+                output[selection] = self._normalized_features(
+                    model.encode_text(tokens), len(prompts), "text features"
+                )
+        return self._contract.embeddings(output, len(texts))
+
+    def _normalized_features(self, value: object, count: int, label: str) -> np.ndarray:
+        """Validate projected features before float32 conversion and normalization.
+
+        Args:
+            value: Raw encoder output, not a pooled hidden-state substitute.
+            count: Expected number of rows in this inference batch.
+            label: Diagnostic feature identity; never includes prompt contents.
+
+        Returns:
+            Finite float32 unit vectors on the CPU, in model output order.
+
+        Raises:
+            BackendContractError: Width, dtype, values or norms are invalid,
+                including overflow during float32 conversion.
+        """
+        shape = (count, self._contract.embed_dim)
+        features = self._contract.tensor(value, shape, label, nonzero_rows=True)
+        features = self._contract.tensor(
+            features.float(), shape, label, nonzero_rows=True
+        )
+        normalized = features / features.norm(dim=-1, keepdim=True)
+        return self._contract.embeddings(normalized.cpu().numpy(), count)
 
     def classify(
         self,

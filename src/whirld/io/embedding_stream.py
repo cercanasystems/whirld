@@ -15,6 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from .._version import __version__
 from ..core.chips import ChipMeta
+from ..core.embedding_space import EmbeddingSpace
 from ..errors import InvalidInputError, WhirldError
 from ..logging_setup import get_logger
 from .output import _meta_path_for, _utc_now_iso
@@ -39,6 +40,7 @@ class EmbeddingMetadata(BaseModel):
     embed_dim: int = Field(gt=0)
     chip_size_px: int = Field(gt=0)
     resolution_m: float = Field(gt=0, allow_inf_nan=False)
+    embedding_space: EmbeddingSpace | None = None
 
 
 class EmbeddingStreamWriter:
@@ -128,7 +130,7 @@ class EmbeddingStreamWriter:
                     "shape": (self._chip_count, self._metadata.embed_dim),
                 },
             )
-            header = self._metadata.model_dump_json()
+            header = self._metadata.model_dump_json(exclude_none=True)
             self._meta.write(header[:-1] + ',"chips":[')
         except OSError as exc:
             self._cleanup()

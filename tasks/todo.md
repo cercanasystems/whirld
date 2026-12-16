@@ -1,3 +1,69 @@
+## Pass 21 — RemoteCLIP embeddings
+
+Branch: `feat/remoteclip-embeddings`, from merged main `3db7a31`. Re-read
+AGENTS.md and lessons before implementation. Preserve the staged unrelated HTML
+and the user's Leonardtown embedding array. Implementation stayed local; the user
+subsequently authorized commit, a new matching upstream and a PR. Stop for manual
+merge; release publication remains separate.
+
+Expose reusable image and text embeddings for the three existing RemoteCLIP
+architectures, using the same pinned weights and RGB preparation as classification.
+Return projected, L2-normalized float32 vectors: RN50 1024, ViT-B/32 512 and
+ViT-L/14 768 dimensions. Vectors are comparable only within the same checkpoint
+and preprocessing contract. Keep existing classification scores unchanged.
+
+- [x] ~~Define typed provider-owned per-operation output contracts, retaining legacy
+      registry primary category/output metadata and cached-entry compatibility.
+      Validate dimensions and capabilities before costly input/model work; do not
+      create duplicate model installations or weaken architecture/trust controls.~~
+- [x] ~~Implement bounded image/text encoding in the RemoteCLIP backend and retain
+      consistent unsupported-operation errors on other concrete providers.
+      Validate actual tensor shape, finite values and nonzero norms before casting
+      or normalization; cover empty inputs and per-call batching explicitly.~~
+- [x] ~~Integrate image embeddings with eager/session/streaming/CLI/REST paths and
+      add a typed text embedding API, CLI and REST endpoint. Preserve row order,
+      output metadata, source provenance and resource ownership; keep text prompts
+      out of usage logs. Text outputs do not invent geographic chip geometry.~~
+- [x] ~~Add meaningful provider/backend/API/CLI/REST regressions; verify actual pinned
+      RemoteCLIP weights against independent OpenCLIP feature extraction and
+      unchanged classification, including eager/streaming batch-size comparisons.~~
+- [x] ~~Document the new operations, model dimensions, normalization, setup and
+      compatibility limits; update progress and this checklist. Run the full suite
+      with >=80% coverage, Black/Ruff/types/registry checks and independent final
+      OOP/compliance review in the Python 3.13.7 `.venv`.~~
+- [x] ~~Commit the verified feature, push a new same-name upstream and open a PR
+      against main for the user's manual review and merge.~~
+
+### Review
+
+Plan recorded before implementation. Extend cohesive provider/backend owners and
+the existing public inference surfaces; preserve all current model identities,
+dependencies and inference math. Search, indexing services, training, additional
+models and reprojection remain outside this pass.
+
+All three pinned checkpoints pass independent OpenCLIP comparisons using the
+hash-pinned bundled Sentinel-2 sample. Maximum image error is 2.39e-7, text error
+3.02e-7, and classification probability error is zero. Eager/streaming batches
+1 and 3 agree within predeclared rtol=1e-4/atol=1e-5, with identical chip geometry
+and embedding-space provenance. Real Leonardtown RN50 streaming produces 12 by
+1024 float32 vectors; three text vectors compare through a 12 by 3 cosine matrix.
+New public tests cover cross-operation warm-session reuse, early rejection,
+ordered/duplicate texts, prompt-safe usage logs and output rollback.
+
+Full suite: **1542 passed / 15 skipped, 93.75% coverage**; the three new opt-in
+actual-weight cases also pass separately. Black (231 files), Ruff, mypy (100
+source files including examples/scripts), all seven registry documents and diff
+checks pass. A fresh 25-package base wheel install passes dependency checks,
+lazy imports, new CLI/capability discovery and all existing installed clean-room
+workflows without optional model libraries. Documentation links/shell syntax and
+Python snippet formatting pass. Independent final OOP/compliance review is clear.
+The main checkout and both protected user files retain their original content.
+Committed the implementation as `e1692b6`, pushed the matching upstream
+`origin/feat/remoteclip-embeddings` and opened
+[PR #36](https://github.com/cercanasystems/whirld/pull/36). Hosted CI is tracked
+on the PR; stop for the user's manual review and merge. No version bump,
+dependency change, automatic merge or release is included.
+
 ## Release 0.4.0 publication — 2026-11-30
 
 The user explicitly approved publication after manually merging PR #34. Published
